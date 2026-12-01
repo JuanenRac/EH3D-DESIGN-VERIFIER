@@ -14,6 +14,8 @@ pub struct Config {
     pub required_areas: Vec<String>,
     /// A warning that is confirmed also makes the verdict a failure.
     pub fail_on_warning: bool,
+    /// A finding with a malformed code, or about an object it does not name, keeps the verdict from being a pass (it is then inconclusive).
+    pub faulty_findings_block_pass: bool,
     /// The most findings the review document lists one by one; the rest are counted.
     pub review_max_findings: usize,
 }
@@ -28,6 +30,7 @@ impl Default for Config {
                 .map(|s| s.to_string())
                 .collect(),
             fail_on_warning: false,
+            faulty_findings_block_pass: true,
             review_max_findings: 200,
         }
     }
@@ -61,6 +64,9 @@ required_areas = {}
 # A warning that is confirmed also makes the verdict a failure (true or false).
 fail_on_warning = {}
 
+# A finding with a malformed code, or about an object it does not name, makes a pass inconclusive (true or false).
+faulty_findings_block_pass = {}
+
 # The most findings the review document lists one by one; the rest are only counted.
 review_max_findings = {}
 ",
@@ -68,6 +74,7 @@ review_max_findings = {}
             d.max_findings,
             d.required_areas.join(", "),
             d.fail_on_warning,
+            d.faulty_findings_block_pass,
             d.review_max_findings
         )
     }
@@ -114,6 +121,9 @@ review_max_findings = {}
                     config.required_areas = list;
                 }
                 "fail_on_warning" => config.fail_on_warning = flag(value).ok_or_else(bad)?,
+                "faulty_findings_block_pass" => {
+                    config.faulty_findings_block_pass = flag(value).ok_or_else(bad)?
+                }
                 "review_max_findings" => {
                     let n: usize = value.parse().map_err(|_| bad())?;
                     if n == 0 {

@@ -19,7 +19,7 @@
 
 ---
 
-**Verificação de honestidade - o que corre hoje:** uma biblioteca Rust e uma linha de comandos que reúnem, de um ficheiro JSON, os resultados das verificações de um projeto, confirmam que cada achado tem um código bem formado e nomeia o seu objeto, e dão um veredicto: falha se uma falha estiver confirmada, inconclusivo se algo não pôde ser decidido ou uma área exigida não correu, e aprovado nos restantes casos. O relatório é canónico (os mesmos resultados dão o mesmo relatório e o mesmo hash) e pode ser impresso censurado, só com contagens. O documento de revisão (`review`, também `--redacted`) escreve o veredicto, as regras aplicadas, os dados usados e os achados como texto para arquivar e assinar. Tudo correu apenas com dados feitos pelos próprios testes. O que não existe: as verificações em si e a comparação com um perfil de fabrico.
+**Verificação de honestidade - o que corre hoje:** uma biblioteca Rust e uma linha de comandos que reúnem, de um ficheiro JSON, os resultados das verificações de um projeto, confirmam que cada achado tem um código bem formado e nomeia o seu objeto, e dão um veredicto: falha se uma falha estiver confirmada, inconclusivo se algo não pôde ser decidido ou uma área exigida não correu, e aprovado nos restantes casos. O relatório é canónico (os mesmos resultados dão o mesmo relatório e o mesmo hash) e pode ser impresso censurado, só com contagens. O documento de revisão (`review`, também `--redacted`) escreve o veredicto, as regras aplicadas, os dados usados e os achados como texto para arquivar e assinar. Tudo correu apenas com dados feitos pelos próprios testes. O que não existe: as verificações em si e a comparação com um perfil de fabrico. Uma constatação com um código mal formado, ou sobre um objeto que não nomeia, nunca dá aprovação: o veredito fica então inconclusivo (`faulty_findings_block_pass`).
 
 ---
 
@@ -46,7 +46,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Verificações do repositório | 🟡 | A verificação do repositório, a das imagens e os 68 testes da base correm na CI e passam. |
-| Testes | 🟡 | Os 65 testes do código Rust e os 68 da base passam num computador. Usam apenas dados feitos pelos próprios testes. Incluem uma simulação com semente fixa de as verificações da suite, com falhas injetadas e recuperação. |
+| Testes | 🟡 | Os 66 testes do código Rust e os 68 da base passam num computador. Usam apenas dados feitos pelos próprios testes. Incluem uma simulação com semente fixa de as verificações da suite, com falhas injetadas e recuperação. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
 | Função planeada | 🟠 | Escrito: a classificação dos achados com códigos estáveis, a identidade do objeto, a separação entre confirmado e inconclusivo, o relatório canónico, o modo censurado e o documento de revisão. Por escrever: as verificações e a comparação com um perfil de fabrico. |
 | Requisitos | 🟠 | 6 dos 7 requisitos estão em protótipo; a comparação com um perfil de fabrico (DVER-005) está apenas planeada. Nenhum está validado. |

@@ -232,8 +232,8 @@ mod tests {
     fn every_fault_of_a_check_is_reported_with_its_code() {
         let cases = [
             (Fault::Undecided, Code::Undecided, Verdict::Inconclusive),
-            (Fault::MalformedCode, Code::BadCode, Verdict::Pass),
-            (Fault::NoObject, Code::MissingObject, Verdict::Pass),
+            (Fault::MalformedCode, Code::BadCode, Verdict::Inconclusive),
+            (Fault::NoObject, Code::MissingObject, Verdict::Inconclusive),
         ];
         for (fault, code, verdict) in cases {
             let mut r = results(2);

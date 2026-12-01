@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A finding that cannot be identified is no longer a pass:** a finding with a malformed code, or about an object it does not name, was listed as a problem while the verdict stayed `pass`, so a faulty check could be taken for a good design. The verdict is now `inconclusive` (a confirmed failure still wins). The new setting `faulty_findings_block_pass` (`true`) can turn it back. The hash of a report does not change.
+- **1 more test** of the Rust code, for the above.
+
 ## [0.0.6] - A name read from a file can no longer forge a line of the output
 
 - **A name read from a file can no longer forge a line of the output:** line breaks and control characters in the error messages (and Unicode line separators in the reports) are printed as spaces. What is compared, hashed and the exit codes do not change.

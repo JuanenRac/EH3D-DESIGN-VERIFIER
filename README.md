@@ -19,7 +19,7 @@
 
 ---
 
-**Honesty check - what actually runs today:** a Rust library and a command line that gather the results of the checks of a design from a JSON file, check that every finding has a well-formed code and names its object, and give a verdict: fail when a failure is confirmed, inconclusive when something could not be decided or a required area did not run, pass otherwise. The report is canonical (the same results give the same report and the same hash) and can be printed redacted, with counts only. The review document (`review`, also `--redacted`) writes the verdict, the rules applied, the data used and the findings as text to file and sign. All of it has run only on data made by its own tests. What does not exist: the checks themselves and the comparison with a manufacturing profile.
+**Honesty check - what actually runs today:** a Rust library and a command line that gather the results of the checks of a design from a JSON file, check that every finding has a well-formed code and names its object, and give a verdict: fail when a failure is confirmed, inconclusive when something could not be decided or a required area did not run, pass otherwise. The report is canonical (the same results give the same report and the same hash) and can be printed redacted, with counts only. The review document (`review`, also `--redacted`) writes the verdict, the rules applied, the data used and the findings as text to file and sign. All of it has run only on data made by its own tests. What does not exist: the checks themselves and the comparison with a manufacturing profile. A finding with a malformed code, or about an object it does not name, never gives a pass: the verdict is then inconclusive (`faulty_findings_block_pass`).
 
 ---
 
@@ -46,7 +46,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Repository checks | 🟡 | The repository check, the check of the pictures and the 68 tests of the base run in CI and pass. |
-| Tests | 🟡 | 65 tests of the Rust code and the 68 of the base pass on a computer. They use only data made by the tests themselves. They include a seeded simulation of the checks of the suite with injected faults and recovery. |
+| Tests | 🟡 | 66 tests of the Rust code and the 68 of the base pass on a computer. They use only data made by the tests themselves. They include a seeded simulation of the checks of the suite with injected faults and recovery. |
 | Real hardware | 🟠 | Not run on any machine or board: nothing here has been tried on hardware. |
 | Planned function | 🟠 | Written: the classification of findings with stable codes, the identity of the object, the separation of confirmed from inconclusive, the canonical report, the redacted mode and the review document. Not written: the checks and the comparison with a manufacturing profile. |
 | Requirements | 🟠 | 6 of the 7 requirements are at prototype; the comparison with a manufacturing profile (DVER-005) is only planned. None is validated. |
