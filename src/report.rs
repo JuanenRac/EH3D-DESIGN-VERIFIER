@@ -220,9 +220,14 @@ impl Report {
                 && (f.severity == Severity::Error
                     || (config.fail_on_warning && f.severity == Severity::Warning))
         });
+        // a finding that cannot be identified may be anything: the design is not said to pass on it
+        let faulty = config.faulty_findings_block_pass
+            && problems
+                .iter()
+                .any(|p| matches!(p.code, Code::BadCode | Code::MissingObject));
         let verdict = if confirmed_failure {
             Verdict::Fail
-        } else if undecided > 0 || missing_area {
+        } else if undecided > 0 || missing_area || faulty {
             Verdict::Inconclusive
         } else {
             Verdict::Pass
@@ -407,6 +412,22 @@ mod tests {
             "",
         ] {
             assert!(!code_is_well_formed(bad), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn a_finding_that_cannot_be_identified_is_never_a_pass() {
+        let bad_code = finding("DRC-1", Severity::Warning, State::Confirmed, Some("a"));
+        let no_object = finding("PHOENIX-DRC-001", Severity::Info, State::Confirmed, None);
+        for f in [bad_code, no_object] {
+            let given = results(vec![f], &ALL);
+            let report = Report::build(&given, &Config::default());
+            assert_eq!(report.verdict, Verdict::Inconclusive, "{given:?}");
+            let lax = Config::parse("faulty_findings_block_pass = false\n").unwrap();
+            let report_lax = Report::build(&given, &lax);
+            assert_eq!(report_lax.verdict, Verdict::Pass);
+            // the content, and so the hash, is the same: only the verdict differs
+            assert_eq!(report_lax.hash, report.hash);
         }
     }
 

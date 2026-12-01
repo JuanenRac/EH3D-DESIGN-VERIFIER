@@ -2,7 +2,7 @@
 
 This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because nothing of this program has been run on a real design or with the real checks of the suite.
 
-The register has 25 requirements: 17 implemented, 6 prototype, 2 planned and 0 validated. By progress: 17 done, 6 partial, 1 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
+The register has 26 requirements: 18 implemented, 6 prototype, 2 planned and 0 validated. By progress: 18 done, 6 partial, 1 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
 
 ## How to read the register
 
@@ -59,3 +59,4 @@ The check is `tests/reqs.rs`: it reads this table, finds each test and fails whe
 | DVER-023 | The recovery runs the area again and never hides a confirmed error. | implemented | done | simulator | `src/simulation::a_confirmed_error_fails_and_recovery_does_not_hide_it` | - |
 | DVER-024 | The redacted review of a faulty run leaks no object or design name. | implemented | done | simulator | `src/simulation::the_redacted_review_of_a_faulty_run_leaks_no_object_or_design_name` | - |
 | DVER-025 | Gather the results of the real checks of the suite. | planned | blocked | none | `planned:real_checks::the_results_of_the_board_rules_give_the_expected_verdict` | Waits for the rule results of EH3D-PHOENIX-PCB; until then only data made by the tests has been used. |
+| DVER-026 | A finding with a malformed code or without its object never gives a pass. | implemented | done | host-test | `src/report::a_finding_that_cannot_be_identified_is_never_a_pass` | `faulty_findings_block_pass = false` turns it off; the check that wrote the results is not corrected. |

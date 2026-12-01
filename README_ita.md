@@ -19,7 +19,7 @@
 
 ---
 
-**Verifica di onestà - cosa funziona oggi:** una libreria Rust e una riga di comando che raccolgono da un file JSON i risultati dei controlli di un progetto, verificano che ogni rilievo abbia un codice ben formato e nomini il suo oggetto, ed emettono un verdetto: fallito se un guasto è confermato, non conclusivo se qualcosa non ha potuto essere deciso o un'area richiesta non è stata eseguita, superato altrimenti. Il rapporto è canonico (gli stessi risultati danno lo stesso rapporto e lo stesso hash) e può essere stampato oscurato, con soli conteggi. Il documento di revisione (`review`, anche `--redacted`) scrive il verdetto, le regole applicate, i dati usati e i rilievi come testo da archiviare e firmare. Tutto è stato eseguito solo su dati prodotti dai propri test. Non esistono: i controlli veri e propri e il confronto con un profilo di produzione.
+**Verifica di onestà - cosa funziona oggi:** una libreria Rust e una riga di comando che raccolgono da un file JSON i risultati dei controlli di un progetto, verificano che ogni rilievo abbia un codice ben formato e nomini il suo oggetto, ed emettono un verdetto: fallito se un guasto è confermato, non conclusivo se qualcosa non ha potuto essere deciso o un'area richiesta non è stata eseguita, superato altrimenti. Il rapporto è canonico (gli stessi risultati danno lo stesso rapporto e lo stesso hash) e può essere stampato oscurato, con soli conteggi. Il documento di revisione (`review`, anche `--redacted`) scrive il verdetto, le regole applicate, i dati usati e i rilievi come testo da archiviare e firmare. Tutto è stato eseguito solo su dati prodotti dai propri test. Non esistono: i controlli veri e propri e il confronto con un profilo di produzione. Un rilievo con un codice mal formato, o su un oggetto che non nomina, non dà mai un superato: il verdetto resta allora non conclusivo (`faulty_findings_block_pass`).
 
 ---
 
@@ -46,7 +46,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 68 test della base girano nella CI e passano. |
-| Test | 🟡 | I 65 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di i controlli della suite, con guasti iniettati e ripristino. |
+| Test | 🟡 | I 66 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di i controlli della suite, con guasti iniettati e ripristino. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
 | Funzione pianificata | 🟠 | Scritto: la classificazione dei rilievi con codici stabili, l'identità dell'oggetto, la separazione di confermato e non conclusivo, il rapporto canonico, la modalità oscurata e il documento di revisione. Non scritto: i controlli e il confronto con un profilo di produzione. |
 | Requisiti | 🟠 | 6 dei 7 requisiti sono a livello di prototipo; il confronto con un profilo di produzione (DVER-005) è solo pianificato. Nessuno è validato. |
