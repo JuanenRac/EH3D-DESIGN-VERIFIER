@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.7] - Files with a byte order mark and devices are handled safely
+
 - **A finding that cannot be identified is no longer a pass:** a finding with a malformed code, or about an object it does not name, was listed as a problem while the verdict stayed `pass`, so a faulty check could be taken for a good design. The verdict is now `inconclusive` (a confirmed failure still wins). The new setting `faulty_findings_block_pass` (`true`) can turn it back. The hash of a report does not change.
 - **1 more test** of the Rust code, for the above.
 - **A results file or a settings file saved with a byte order mark is read:** an editor that adds the mark made the file unusable (the first settings key was unknown). Only one mark at the start is skipped, and the hash of the report is the same with or without it.
