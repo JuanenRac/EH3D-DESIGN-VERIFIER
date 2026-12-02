@@ -150,6 +150,8 @@ pub(crate) fn code_is_well_formed(code: &str) -> bool {
 impl Results {
     /// Read a results file from JSON, within the bounds of the configuration.
     pub fn from_json(text: &str, config: &Config) -> Result<Results, VerifyError> {
+        // an editor may save the file with a byte order mark, which is not part of the JSON
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
         if text.len() as u64 > config.max_file_bytes {
             return Err(VerifyError::TooLarge {
                 what: "results bytes",
@@ -429,6 +431,27 @@ mod tests {
             // the content, and so the hash, is the same: only the verdict differs
             assert_eq!(report_lax.hash, report.hash);
         }
+    }
+
+    #[test]
+    fn a_results_file_saved_with_a_byte_order_mark_gives_the_same_report() {
+        let config = Config::default();
+        let text = r#"{"design":"d","rule_version":"r","areas_run":["board"]}"#;
+        let plain = Results::from_json(text, &config).unwrap();
+        let marked = Results::from_json(&format!("\u{feff}{text}"), &config).unwrap();
+        assert_eq!(plain, marked);
+        assert_eq!(
+            Report::build(&plain, &config).hash,
+            Report::build(&marked, &config).hash
+        );
+        assert!(matches!(
+            Results::from_json(&format!("\u{feff}\u{feff}{text}"), &config),
+            Err(VerifyError::BadJson(_))
+        ));
+        assert!(matches!(
+            Results::from_json("\u{feff}", &config),
+            Err(VerifyError::BadJson(_))
+        ));
     }
 
     #[test]

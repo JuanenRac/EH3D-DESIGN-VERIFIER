@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 - **A finding that cannot be identified is no longer a pass:** a finding with a malformed code, or about an object it does not name, was listed as a problem while the verdict stayed `pass`, so a faulty check could be taken for a good design. The verdict is now `inconclusive` (a confirmed failure still wins). The new setting `faulty_findings_block_pass` (`true`) can turn it back. The hash of a report does not change.
 - **1 more test** of the Rust code, for the above.
+- **A results file or a settings file saved with a byte order mark is read:** an editor that adds the mark made the file unusable (the first settings key was unknown). Only one mark at the start is skipped, and the hash of the report is the same with or without it.
+- **Only a regular file is read, and never more than the limit:** a device or a pipe reports no bytes and has no end, so the size limit did not apply to it. It is refused with exit code 2, and a file that grows while it is read is stopped at the limit.
+- **A backslash in the name of a rule can no longer open a cell of the review table:** `a\|b` was written as `a\\|b`, which a reader takes as a bar between cells. The backslash is escaped first.
+- **7 more tests** of the Rust code, for the above, including numbers in the settings that are not whole (`NaN`, `inf`, `1.5`, too large) and a file that is not UTF-8.
 
 ## [0.0.6] - A name read from a file can no longer forge a line of the output
 

@@ -81,6 +81,8 @@ review_max_findings = {}
 
     /// Parse a settings file (`key = value` lines, `#` comments).
     pub fn parse(text: &str) -> Result<Config, VerifyError> {
+        // an editor may save the file with a byte order mark; it is not part of the first key
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
         let mut config = Config::default();
         for (index, raw) in text.lines().enumerate() {
             let line = index + 1;
@@ -160,6 +162,40 @@ mod tests {
         assert_eq!(example, Config::default_file());
         assert_eq!(Config::parse(example).unwrap(), Config::default());
         assert_eq!(Config::default().review_max_findings, 200);
+    }
+
+    #[test]
+    fn a_byte_order_mark_at_the_start_of_the_settings_is_ignored() {
+        let c = Config::parse("\u{feff}max_findings = 5\nreview_max_findings = 3\n").unwrap();
+        assert_eq!((c.max_findings, c.review_max_findings), (5, 3));
+        assert_eq!(Config::parse("\u{feff}").unwrap(), Config::default());
+        // only the first one: a mark further down is still a bad key
+        assert!(matches!(
+            Config::parse("max_findings = 5\n\u{feff}review_max_findings = 3\n"),
+            Err(VerifyError::ConfigUnknownKey { line: 2, .. })
+        ));
+    }
+
+    #[test]
+    fn numbers_that_are_not_whole_are_refused() {
+        for bad in [
+            "max_file_bytes = -1\n",
+            "max_file_bytes = 1.5\n",
+            "max_file_bytes = NaN\n",
+            "max_file_bytes = inf\n",
+            "max_file_bytes = 99999999999999999999999\n",
+            "max_findings = 1e3\n",
+            "max_findings = NaN\n",
+            "review_max_findings = -3\n",
+        ] {
+            assert!(
+                matches!(
+                    Config::parse(bad),
+                    Err(VerifyError::ConfigBadValue { line: 1, .. })
+                ),
+                "{bad:?}"
+            );
+        }
     }
 
     #[test]
