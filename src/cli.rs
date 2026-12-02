@@ -9,7 +9,7 @@ use crate::error::VerifyError;
 use crate::report::{Report, Results, Verdict};
 use crate::review::{self, one_line};
 use std::fs;
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::Path;
 
 const USAGE: &str = "\
@@ -29,10 +29,31 @@ fn read_text(path: &Path, limit: u64) -> Result<String, VerifyError> {
         path: path.to_path_buf(),
         source,
     };
-    if fs::metadata(path).map_err(io)?.len() > limit {
+    let meta = fs::metadata(path).map_err(io)?;
+    // a device or a pipe says it has no bytes and then never stops, so only a regular file is read
+    if !meta.is_file() {
+        return Err(io(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "it is not a regular file",
+        )));
+    }
+    if meta.len() > limit {
         return Err(VerifyError::TooLarge { what: "input file" });
     }
-    fs::read_to_string(path).map_err(io)
+    // the limit holds also for a file that grows while it is read
+    let mut bytes = Vec::new();
+    fs::File::open(path)
+        .and_then(|file| file.take(limit.saturating_add(1)).read_to_end(&mut bytes))
+        .map_err(io)?;
+    if bytes.len() as u64 > limit {
+        return Err(VerifyError::TooLarge { what: "input file" });
+    }
+    String::from_utf8(bytes).map_err(|_| {
+        io(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "stream did not contain valid UTF-8",
+        ))
+    })
 }
 
 /// Run the command line with the given arguments (without the program name). Returns the exit code.
@@ -238,6 +259,62 @@ mod tests {
         assert_eq!(call(&["report"]).0, 2);
         assert_eq!(call(&["report", "no-such-file.json"]).0, 2);
         assert_eq!(call(&["--config", "x"]).0, 2);
+    }
+
+    #[test]
+    fn files_saved_with_a_byte_order_mark_are_read() {
+        let work = tempfile::tempdir().unwrap();
+        let results = file(
+            work.path(),
+            "marked.json",
+            format!("\u{feff}{{\"design\":\"d\",\"rule_version\":\"r\",{ALL}}}"),
+        );
+        let cfg = file(
+            work.path(),
+            "c.cfg",
+            "\u{feff}required_areas = board\n".to_string(),
+        );
+        assert_eq!(call(&["report", &results]).0, 0);
+        assert_eq!(call(&["--config", &cfg, "hash", &results]).0, 0);
+        let (_, plain, _) = call(&["hash", &results]);
+        let unmarked = file(
+            work.path(),
+            "plain.json",
+            format!("{{\"design\":\"d\",\"rule_version\":\"r\",{ALL}}}"),
+        );
+        assert_eq!(call(&["hash", &unmarked]).1, plain);
+    }
+
+    #[test]
+    fn only_a_regular_file_is_read_so_the_limit_cannot_be_walked_around() {
+        let work = tempfile::tempdir().unwrap();
+        let folder = work.path().to_str().unwrap().to_string();
+        let (code, _, err) = call(&["report", &folder]);
+        assert_eq!(code, 2);
+        assert!(err.contains("not a regular file"), "{err}");
+        let (code, _, err) = call(&["--config", &folder, "report", &folder]);
+        assert_eq!(
+            (code, err.contains("not a regular file")),
+            (2, true),
+            "{err}"
+        );
+        // a device reports no bytes and never ends: it is refused before it is opened
+        #[cfg(unix)]
+        {
+            let (code, _, err) = call(&["report", "/dev/zero"]);
+            assert_eq!(code, 2);
+            assert!(err.contains("not a regular file"), "{err}");
+        }
+    }
+
+    #[test]
+    fn a_file_that_is_not_utf8_is_unusable_input() {
+        let work = tempfile::tempdir().unwrap();
+        let path = work.path().join("latin.json");
+        fs::write(&path, b"{\"design\":\"caf\xe9\"}").unwrap();
+        let (code, _, err) = call(&["report", path.to_str().unwrap()]);
+        assert_eq!(code, 2);
+        assert_eq!(err.lines().count(), 1, "{err}");
     }
 
     #[test]

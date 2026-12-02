@@ -50,9 +50,10 @@ pub(crate) fn one_line(text: &str) -> String {
     spaced.trim().to_string()
 }
 
-/// A text for a table cell: one line, and the bar that separates cells is escaped.
+/// A text for a table cell: one line, and the bar that separates cells is escaped, and the backslash first, so that a backslash written before a bar
+/// cannot cancel the escape of the bar.
 fn cell(text: &str) -> String {
-    one_line(text).replace('|', "\\|")
+    one_line(text).replace('\\', "\\\\").replace('|', "\\|")
 }
 
 fn verdict_word(verdict: Verdict) -> &'static str {
@@ -361,6 +362,32 @@ mod tests {
             areas_run: vec!["board".to_string(), "rules".to_string()],
             hash: "abc123".to_string(),
         }
+    }
+
+    #[test]
+    fn a_backslash_before_a_bar_in_a_rule_name_cannot_open_a_cell() {
+        assert_eq!(cell("a|b"), "a\\|b");
+        assert_eq!(cell("a\\|b"), "a\\\\\\|b");
+        assert_eq!(cell("a\\"), "a\\\\");
+        let mut r = report();
+        r.findings[0].rule = "x\\|forged".to_string();
+        let text = render(&r, &Config::default(), false);
+        let row = text
+            .lines()
+            .find(|l| l.contains("forged"))
+            .expect("the row of the rule");
+        // every bar of the row is the separator of a cell or has an odd number of backslashes before it
+        let mut bars = 0;
+        let chars: Vec<char> = row.chars().collect();
+        for (i, c) in chars.iter().enumerate() {
+            if *c == '|' {
+                let before = chars[..i].iter().rev().take_while(|b| **b == '\\').count();
+                if before % 2 == 0 {
+                    bars += 1;
+                }
+            }
+        }
+        assert_eq!(bars, 4, "{row}");
     }
 
     #[test]
