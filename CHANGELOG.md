@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A result that cannot be written ends with the exit code 2:** an error writing the result (a full disk, a closed pipe) was ignored and the program ended with 0 and a JSON cut short; every write and the flush at the end are now checked.
+- **3 more tests** of the Rust code, for the above.
+
 ## [0.0.7] - Files with a byte order mark and devices are handled safely
 
 - **A finding that cannot be identified is no longer a pass:** a finding with a malformed code, or about an object it does not name, was listed as a problem while the verdict stayed `pass`, so a faulty check could be taken for a good design. The verdict is now `inconclusive` (a confirmed failure still wins). The new setting `faulty_findings_block_pass` (`true`) can turn it back. The hash of a report does not change.
