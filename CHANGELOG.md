@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.8] - Files are read with their size limit held, and a result that cannot be written is told, and the measurements of a design can be checked against a manufacturing profile
+
 - **`profile` checks the measurements of a design against a manufacturing profile:** `profile <results.json> <profile.json> <measurements.json>` reads the JSON profile of EH3D-MANUFACTURING-PROFILE (the limits `min_<quantity>` and `max_<quantity>` with their bound, source and remedy) and the measurements of the design (quantity to number), adds to the results one confirmed error `PHOENIX-MPRO-006` for each measurement outside a limit, naming the limit, its source and the remedy, and one inconclusive warning `PHOENIX-DVER-008` for each limit that no measurement answers (so a design is never passed on limits that nobody looked at), and prints the report. The file is read as strictly as the profile tool reads it: a field that is not known, a key written twice, a bound or a measurement that is not a finite number, a name that is not `min_` or `max_`, and a file that is over the size limit are refused with exit code 2. New settings `profile_tolerance_percent` (0 by default, the limit is exact) and `profile_unmeasured_is_inconclusive` (on by default; off makes an unmeasured limit information).
 - **16 more tests** of the Rust code for the above, among them a seeded campaign that agrees with the plain comparison of every bound, and the refusal of every file that would make the verdict meaningless. Written on a branch and run on one computer only (`cargo clippy -D warnings` and `cargo test`).
 
