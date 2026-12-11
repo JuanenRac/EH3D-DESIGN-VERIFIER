@@ -24,7 +24,11 @@ eh3d-design-verifier [--config FILE] <command>
                                            (--redacted prints only counts by code, severity and state, no names)
   review [--redacted] <results.json>       write the review document: the verdict, the rules applied, the data used and the findings
                                            (--redacted leaves out the design, the objects, the messages and the rule names)
-  hash <results.json>                      print the SHA-256 of the canonical report (the same results give the same hash)
+  profile <results.json> <profile.json> <measurements.json>
+                                           add to the results the findings of the measurements of the design against a manufacturing profile
+                                           (a violation names the limit, its source and the remedy; a limit nobody measured is inconclusive)
+                                           and print the report
+  hash <results.json>                     print the SHA-256 of the canonical report (the same results give the same hash)
 
 Exit codes: 0 pass, 1 fail, 2 unusable input, 3 inconclusive.
 ";
@@ -140,6 +144,31 @@ fn exit_code(verdict: Verdict) -> i32 {
     }
 }
 
+fn print_report(out: &mut dyn Write, report: &Report) {
+    let _ = writeln!(
+        out,
+        "design {} (rules {}): {:?}",
+        one_line(&report.design),
+        one_line(&report.rule_version),
+        report.verdict
+    );
+    for f in &report.findings {
+        let _ = writeln!(
+            out,
+            "{} {:?} {:?} {}: {}",
+            one_line(&f.code),
+            f.severity,
+            f.state,
+            one_line(f.object.as_deref().unwrap_or("(design)")),
+            one_line(&f.message)
+        );
+    }
+    for p in &report.problems {
+        let _ = writeln!(out, "{}: {}", p.code.as_str(), one_line(&p.message));
+    }
+    let _ = writeln!(out, "# hash {}", report.hash);
+}
+
 fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Option<VerifyError>> {
     let mut args = args.to_vec();
     let mut config = Config::default();
@@ -172,28 +201,23 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Option<VerifyEr
         }
         ["report", _] => {
             let report = load(&args[1])?;
-            let _ = writeln!(
-                out,
-                "design {} (rules {}): {:?}",
-                one_line(&report.design),
-                one_line(&report.rule_version),
-                report.verdict
-            );
-            for f in &report.findings {
-                let _ = writeln!(
-                    out,
-                    "{} {:?} {:?} {}: {}",
-                    one_line(&f.code),
-                    f.severity,
-                    f.state,
-                    one_line(f.object.as_deref().unwrap_or("(design)")),
-                    one_line(&f.message)
-                );
+            print_report(out, &report);
+            Ok(exit_code(report.verdict))
+        }
+        ["profile", _, _, _] => {
+            let text = read_text(Path::new(&args[1]), config.max_file_bytes).map_err(Some)?;
+            let mut results = Results::from_json(&text, &config).map_err(Some)?;
+            let profile = read_text(Path::new(&args[2]), config.max_file_bytes).map_err(Some)?;
+            let measurements =
+                read_text(Path::new(&args[3]), config.max_file_bytes).map_err(Some)?;
+            let mut found =
+                crate::profile::findings(&profile, &measurements, &config).map_err(Some)?;
+            if results.findings.len().saturating_add(found.len()) > config.max_findings {
+                return Err(Some(VerifyError::TooLarge { what: "findings" }));
             }
-            for p in &report.problems {
-                let _ = writeln!(out, "{}: {}", p.code.as_str(), one_line(&p.message));
-            }
-            let _ = writeln!(out, "# hash {}", report.hash);
+            results.findings.append(&mut found);
+            let report = Report::build(&results, &config);
+            print_report(out, &report);
             Ok(exit_code(report.verdict))
         }
         ["review", "--redacted", _] => {
@@ -453,6 +477,84 @@ mod tests {
         assert_eq!(code, 2, "{err}");
         assert_eq!(err.lines().count(), 1, "{err}");
         assert!(err.contains("forged"), "{err}");
+    }
+
+    const PROFILE: &str = r#"{"name":"Board house","kind":"supplier","source":"price list",
+        "limits":{"min_track_mm":{"value":0.15,"remedy":"widen the tracks"}}}"#;
+
+    #[test]
+    fn the_profile_command_adds_the_findings_and_gives_the_verdict() {
+        let work = tempfile::tempdir().unwrap();
+        let results = file(
+            work.path(),
+            "results.json",
+            format!(r#"{{"design":"d","rule_version":"r",{ALL}}}"#),
+        );
+        let profile = file(work.path(), "profile.json", PROFILE.to_string());
+        let inside = file(
+            work.path(),
+            "inside.json",
+            r#"{"track_mm":0.2}"#.to_string(),
+        );
+        let outside = file(
+            work.path(),
+            "outside.json",
+            r#"{"track_mm":0.1}"#.to_string(),
+        );
+        let nothing = file(work.path(), "nothing.json", "{}".to_string());
+        assert_eq!(call(&["profile", &results, &profile, &inside]).0, 0);
+        let (code, text, _) = call(&["profile", &results, &profile, &outside]);
+        assert_eq!(code, 1, "{text}");
+        assert!(text.contains("PHOENIX-MPRO-006"), "{text}");
+        assert!(text.contains("remedy: widen the tracks"), "{text}");
+        let (code, text, _) = call(&["profile", &results, &profile, &nothing]);
+        assert_eq!(code, 3, "{text}");
+        assert!(text.contains("PHOENIX-DVER-008"), "{text}");
+    }
+
+    #[test]
+    fn the_profile_command_refuses_unusable_input_with_exit_code_2() {
+        let work = tempfile::tempdir().unwrap();
+        let results = file(
+            work.path(),
+            "results.json",
+            format!(r#"{{"design":"d","rule_version":"r",{ALL}}}"#),
+        );
+        let profile = file(work.path(), "profile.json", PROFILE.to_string());
+        let broken = file(work.path(), "broken.json", "{".to_string());
+        let nan = file(work.path(), "nan.json", r#"{"track_mm":1e999}"#.to_string());
+        assert_eq!(call(&["profile", &results, &broken, &nan]).0, 2);
+        assert_eq!(call(&["profile", &results, &profile, &nan]).0, 2);
+        assert_eq!(call(&["profile", &results, &profile, &broken]).0, 2);
+        assert_eq!(call(&["profile", &results, &profile]).0, 2);
+        assert_eq!(call(&["profile", &results, &profile, "no-such-file"]).0, 2);
+    }
+
+    #[test]
+    fn the_profile_command_keeps_the_limit_on_the_number_of_findings() {
+        let work = tempfile::tempdir().unwrap();
+        let results = file(
+            work.path(),
+            "results.json",
+            format!(r#"{{"design":"d","rule_version":"r",{ALL}}}"#),
+        );
+        let profile = file(work.path(), "profile.json", PROFILE.to_string());
+        let outside = file(
+            work.path(),
+            "outside.json",
+            r#"{"track_mm":0.1}"#.to_string(),
+        );
+        let cfg = file(work.path(), "c.cfg", "max_findings = 1\n".to_string());
+        // the one finding of the profile fits, so the verdict is a failure and not a refusal
+        assert_eq!(
+            call(&["--config", &cfg, "profile", &results, &profile, &outside]).0,
+            1
+        );
+        let two = r#"{"name":"n","kind":"machine","source":"s","limits":{"min_a_mm":{"value":1},"min_b_mm":{"value":1}}}"#;
+        let two = file(work.path(), "two.json", two.to_string());
+        let (code, _, err) = call(&["--config", &cfg, "profile", &results, &two, &outside]);
+        assert_eq!(code, 2, "{err}");
+        assert!(err.contains("limit exceeded"), "{err}");
     }
 }
 

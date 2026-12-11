@@ -18,6 +18,7 @@
 pub mod cli;
 pub mod config;
 pub mod error;
+pub mod profile;
 pub mod report;
 pub mod review;
 pub mod simulation;
@@ -36,6 +37,8 @@ pub enum Code {
     Undecided,
     /// An area that is required was not run.
     AreaNotRun,
+    /// A limit of a manufacturing profile that no measurement answers.
+    LimitNotEvaluated,
 }
 
 impl Code {
@@ -46,6 +49,7 @@ impl Code {
             Code::MissingObject => "PHOENIX-DVER-002",
             Code::Undecided => "PHOENIX-DVER-004",
             Code::AreaNotRun => "PHOENIX-DVER-005",
+            Code::LimitNotEvaluated => "PHOENIX-DVER-008",
         }
     }
 }

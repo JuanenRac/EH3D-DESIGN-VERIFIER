@@ -46,14 +46,14 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des images et les 68 tests de la base tournent dans la CI et réussissent. |
-| Tests | 🟡 | Les 76 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les vérifications de la suite, avec pannes injectées et reprise. |
+| Tests | 🟡 | Les 92 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les vérifications de la suite, avec pannes injectées et reprise. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
 | Fonction prévue | 🟠 | Écrit : la classification des constats avec des codes stables, l'identité de l'objet, la séparation du confirmé et du non concluant, le rapport canonique, le mode caviardé et le document de revue. Non écrit : les contrôles et la comparaison avec un profil de fabrication. |
-| Exigences | 🟠 | 6 des 7 exigences sont au stade de prototype ; la comparaison avec un profil de fabrication (DVER-005) est seulement prévue. Aucune n'est validée. |
+| Exigences | 🟠 | Les 7 exigences sont au stade de prototype ; la comparaison avec un profil de fabrication (DVER-005) est écrite et n'a tourné que sur des données faites par les tests. Aucune n'est validée. |
 
 ## 🎯 Présentation
 
-* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui lisent les résultats des contrôles, rendent le verdict (`report`, aussi `--redacted`), écrivent le document de revue (`review`, aussi `--redacted`) et affichent le hash du rapport canonique (`hash`). **Prévu :** les contrôles, la comparaison avec un profil de fabrication et un type de tâche du serveur.
+* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui lisent les résultats des contrôles, rendent le verdict (`report`, aussi `--redacted`), écrivent le document de revue (`review`, aussi `--redacted`) et affichent le hash du rapport canonique (`hash`). Elle ajoute aussi aux résultats les constats des mesures d'une conception face à un profil de fabrication (`profile`) : une violation nomme la limite, sa source et le remède, et une limite que personne n'a mesurée est non concluante. **Prévu :** les contrôles, la lecture des mesures depuis une conception et un type de tâche du serveur.
 
 ## 🧩 Rôle dans EH3D
 

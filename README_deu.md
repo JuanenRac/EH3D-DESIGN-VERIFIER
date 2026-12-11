@@ -46,14 +46,14 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 68 Tests der Basis laufen in der CI und bestehen. |
-| Tests | 🟡 | Die 76 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen. Dazu gehört eine Simulation mit festem Seed für die Prüfungen der Suite, mit eingespeisten Fehlern und Wiederherstellung. |
+| Tests | 🟡 | Die 92 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen. Dazu gehört eine Simulation mit festem Seed für die Prüfungen der Suite, mit eingespeisten Fehlern und Wiederherstellung. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
 | Geplante Funktion | 🟠 | Geschrieben: die Einordnung der Befunde mit stabilen Codes, die Identität des Objekts, die Trennung von bestätigt und nicht entscheidbar, der kanonische Bericht, der geschwärzte Modus und das Prüfdokument. Nicht geschrieben: die Prüfungen und der Vergleich mit einem Fertigungsprofil. |
-| Anforderungen | 🟠 | 6 der 7 Anforderungen sind im Prototyp; der Vergleich mit einem Fertigungsprofil (DVER-005) ist nur geplant. Keine ist validiert. |
+| Anforderungen | 🟠 | Die 7 Anforderungen sind im Prototyp; der Vergleich mit einem Fertigungsprofil (DVER-005) ist geschrieben und lief nur mit Daten, die die Tests erzeugen. Keine ist validiert. |
 
 ## 🎯 Überblick
 
-* **Was es gibt:** eine Bibliothek und eine Befehlszeile ohne Fenster, die die Ergebnisse der Prüfungen lesen, das Urteil fällen (`report`, auch `--redacted`), das Prüfdokument schreiben (`review`, auch `--redacted`) und den Hash des kanonischen Berichts ausgeben (`hash`). **Geplant:** die Prüfungen, der Vergleich mit einem Fertigungsprofil und eine Art Serveraufgabe.
+* **Was es gibt:** eine Bibliothek und eine Befehlszeile ohne Fenster, die die Ergebnisse der Prüfungen lesen, das Urteil fällen (`report`, auch `--redacted`), das Prüfdokument schreiben (`review`, auch `--redacted`) und den Hash des kanonischen Berichts ausgeben (`hash`). Es fügt den Ergebnissen auch die Befunde der Messwerte eines Entwurfs gegen ein Fertigungsprofil hinzu (`profile`): eine Verletzung nennt die Grenze, ihre Quelle und die Abhilfe, und eine Grenze, die niemand gemessen hat, ist nicht entscheidbar. **Geplant:** die Prüfungen, das Lesen der Messwerte aus einem Entwurf und eine Art Serveraufgabe.
 
 ## 🧩 Rolle in EH3D
 

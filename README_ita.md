@@ -46,14 +46,14 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 68 test della base girano nella CI e passano. |
-| Test | 🟡 | I 76 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di i controlli della suite, con guasti iniettati e ripristino. |
+| Test | 🟡 | I 92 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di i controlli della suite, con guasti iniettati e ripristino. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
 | Funzione pianificata | 🟠 | Scritto: la classificazione dei rilievi con codici stabili, l'identità dell'oggetto, la separazione di confermato e non conclusivo, il rapporto canonico, la modalità oscurata e il documento di revisione. Non scritto: i controlli e il confronto con un profilo di produzione. |
-| Requisiti | 🟠 | 6 dei 7 requisiti sono a livello di prototipo; il confronto con un profilo di produzione (DVER-005) è solo pianificato. Nessuno è validato. |
+| Requisiti | 🟠 | I 7 requisiti sono a livello di prototipo; il confronto con un profilo di produzione (DVER-005) è scritto ed è stato eseguito solo su dati prodotti dai test. Nessuno è validato. |
 
 ## 🎯 Panoramica
 
-* **Cosa esiste:** una libreria e una riga di comando, senza finestra, che leggono i risultati dei controlli, emettono il verdetto (`report`, anche `--redacted`), scrivono il documento di revisione (`review`, anche `--redacted`) e stampano l'hash del rapporto canonico (`hash`). **Pianificato:** i controlli, il confronto con un profilo di produzione e un tipo di attività del server.
+* **Cosa esiste:** una libreria e una riga di comando, senza finestra, che leggono i risultati dei controlli, emettono il verdetto (`report`, anche `--redacted`), scrivono il documento di revisione (`review`, anche `--redacted`) e stampano l'hash del rapporto canonico (`hash`). Aggiunge anche ai risultati gli esiti delle misure di un progetto rispetto a un profilo di produzione (`profile`): una violazione indica il limite, la sua fonte e il rimedio, e un limite che nessuno ha misurato è non conclusivo. **Pianificato:** i controlli, la lettura delle misure da un progetto e un tipo di attività del server.
 
 ## 🧩 Ruolo in EH3D
 
