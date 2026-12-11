@@ -46,14 +46,14 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 68 pruebas de la base se ejecutan en el CI y pasan. |
-| Pruebas | 🟡 | Las 76 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las comprobaciones de la suite, con fallos inyectados y recuperación. |
+| Pruebas | 🟡 | Las 92 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las comprobaciones de la suite, con fallos inyectados y recuperación. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
 | Función planificada | 🟠 | Escrito: la clasificación de hallazgos con códigos estables, la identidad del objeto, la separación de confirmado y no concluyente, el informe canónico, el modo censurado y el documento de revisión. Sin escribir: las comprobaciones y la comparación con un perfil de fabricación. |
-| Requisitos | 🟠 | 6 de los 7 requisitos están en prototipo; la comparación con un perfil de fabricación (DVER-005) solo está planificada. Ninguno está validado. |
+| Requisitos | 🟠 | Los 7 requisitos están en prototipo; la comparación con un perfil de fabricación (DVER-005) está escrita y solo se ha ejecutado con datos hechos por las pruebas. Ninguno está validado. |
 
 ## 🎯 Resumen
 
-* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana, que leen los resultados de las comprobaciones, dan el veredicto (`report`, también `--redacted`), escriben el documento de revisión (`review`, también `--redacted`) y muestran el hash del informe canónico (`hash`). **Planificado:** las comprobaciones, la comparación con un perfil de fabricación y un tipo de tarea del servidor.
+* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana, que leen los resultados de las comprobaciones, dan el veredicto (`report`, también `--redacted`), escriben el documento de revisión (`review`, también `--redacted`) y muestran el hash del informe canónico (`hash`). También añade a los resultados los hallazgos de las medidas de un diseño frente a un perfil de fabricación (`profile`): una infracción nombra el límite, su fuente y el remedio, y un límite que nadie midió es no concluyente. **Planificado:** las comprobaciones, leer las medidas desde un diseño y un tipo de tarea del servidor.
 
 ## 🧩 Papel en EH3D
 

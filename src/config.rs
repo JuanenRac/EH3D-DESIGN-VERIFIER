@@ -9,7 +9,7 @@
 use crate::error::VerifyError;
 
 /// The settings.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Config {
     /// The most bytes a results file may have.
     pub max_file_bytes: u64,
@@ -23,6 +23,10 @@ pub struct Config {
     pub faulty_findings_block_pass: bool,
     /// The most findings the review document lists one by one; the rest are counted.
     pub review_max_findings: usize,
+    /// A measurement outside a limit of a manufacturing profile by no more than this percent of the limit still passes (0: the limit is exact).
+    pub profile_tolerance_percent: f64,
+    /// A limit of a manufacturing profile that no measurement answers is an inconclusive warning (on) or only information (off).
+    pub profile_unmeasured_is_inconclusive: bool,
 }
 
 impl Default for Config {
@@ -37,6 +41,8 @@ impl Default for Config {
             fail_on_warning: false,
             faulty_findings_block_pass: true,
             review_max_findings: 200,
+            profile_tolerance_percent: 0.0,
+            profile_unmeasured_is_inconclusive: true,
         }
     }
 }
@@ -74,13 +80,21 @@ faulty_findings_block_pass = {}
 
 # The most findings the review document lists one by one; the rest are only counted.
 review_max_findings = {}
+
+# A measurement outside a limit of a manufacturing profile by no more than this percent of the limit still passes (0 to 50; 0 means the limit is exact).
+profile_tolerance_percent = {}
+
+# A limit of a manufacturing profile that no measurement answers is an inconclusive warning, not a pass (true or false; false makes it information).
+profile_unmeasured_is_inconclusive = {}
 ",
             d.max_file_bytes,
             d.max_findings,
             d.required_areas.join(", "),
             d.fail_on_warning,
             d.faulty_findings_block_pass,
-            d.review_max_findings
+            d.review_max_findings,
+            d.profile_tolerance_percent,
+            d.profile_unmeasured_is_inconclusive
         )
     }
 
@@ -137,6 +151,16 @@ review_max_findings = {}
                         return Err(bad());
                     }
                     config.review_max_findings = n;
+                }
+                "profile_tolerance_percent" => {
+                    let n: f64 = value.parse().map_err(|_| bad())?;
+                    if !n.is_finite() || !(0.0..=50.0).contains(&n) {
+                        return Err(bad());
+                    }
+                    config.profile_tolerance_percent = n;
+                }
+                "profile_unmeasured_is_inconclusive" => {
+                    config.profile_unmeasured_is_inconclusive = flag(value).ok_or_else(bad)?
                 }
                 _ => {
                     return Err(VerifyError::ConfigUnknownKey {

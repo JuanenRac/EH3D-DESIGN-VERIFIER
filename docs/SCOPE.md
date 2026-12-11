@@ -19,7 +19,7 @@ The integral engineering verifier of the PHOENIX family: the electrical, geometr
 
 * It does not run any check and does not read a design: it gathers the results that other programs give it.
 * It does not repair a design; it reports.
-* It does not compare a design with a manufacturing profile yet (see `REQUIREMENTS.md`).
+* It does not read a design to take its measurements: the `profile` command compares the measurements that it is given, in a file, with a manufacturing profile (see `REQUIREMENTS.md`).
 * It does not keep a private list of error codes: codes come from the registry of the PHOENIX family.
 * It does not claim that anything was proven on a real design: the evidence of every capability is `simulator` or `host-test`.
 
