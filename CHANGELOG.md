@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 ## [0.0.8] - Files are read with their size limit held, and a result that cannot be written is told, and the measurements of a design can be checked against a manufacturing profile
 
 - **`profile` checks the measurements of a design against a manufacturing profile:** `profile <results.json> <profile.json> <measurements.json>` reads the JSON profile of EH3D-MANUFACTURING-PROFILE (the limits `min_<quantity>` and `max_<quantity>` with their bound, source and remedy) and the measurements of the design (quantity to number), adds to the results one confirmed error `PHOENIX-MPRO-006` for each measurement outside a limit, naming the limit, its source and the remedy, and one inconclusive warning `PHOENIX-DVER-008` for each limit that no measurement answers (so a design is never passed on limits that nobody looked at), and prints the report. The file is read as strictly as the profile tool reads it: a field that is not known, a key written twice, a bound or a measurement that is not a finite number, a name that is not `min_` or `max_`, and a file that is over the size limit are refused with exit code 2. New settings `profile_tolerance_percent` (0 by default, the limit is exact) and `profile_unmeasured_is_inconclusive` (on by default; off makes an unmeasured limit information).
