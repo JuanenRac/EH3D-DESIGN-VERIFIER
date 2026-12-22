@@ -54,8 +54,8 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 68 Tests der Basis laufen in der CI und bestehen. |
 | Tests | 🟡 | Die 92 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen. Dazu gehört eine Simulation mit festem Seed für die Prüfungen der Suite, mit eingespeisten Fehlern und Wiederherstellung. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
-| Geplante Funktion | 🟠 | Geschrieben: die Einordnung der Befunde mit stabilen Codes, die Identität des Objekts, die Trennung von bestätigt und nicht entscheidbar, der kanonische Bericht, der geschwärzte Modus und das Prüfdokument. Nicht geschrieben: die Prüfungen und der Vergleich mit einem Fertigungsprofil. |
-| Anforderungen | 🟠 | Die 7 Anforderungen sind im Prototyp; der Vergleich mit einem Fertigungsprofil (DVER-005) ist geschrieben und lief nur mit Daten, die die Tests erzeugen. Keine ist validiert. |
+| Geplante Funktion | 🟠 | Geschrieben: die Einordnung der Befunde mit stabilen Codes, die Identität des Objekts, die Trennung von bestätigt und nicht entscheidbar, der kanonische Bericht, der geschwärzte Modus, das Prüfdokument und der Vergleich von Messwerten mit einem Fertigungsprofil (`profile`). Nicht geschrieben: die Prüfungen selbst. |
+| Anforderungen | 🟠 | Von den 26 Anforderungen sind 18 umgesetzt, 7 im Prototyp und 1 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
 
 ## 🎯 Überblick
 
