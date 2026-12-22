@@ -54,8 +54,8 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des images et les 68 tests de la base tournent dans la CI et réussissent. |
 | Tests | 🟡 | Les 92 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les vérifications de la suite, avec pannes injectées et reprise. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
-| Fonction prévue | 🟠 | Écrit : la classification des constats avec des codes stables, l'identité de l'objet, la séparation du confirmé et du non concluant, le rapport canonique, le mode caviardé et le document de revue. Non écrit : les contrôles et la comparaison avec un profil de fabrication. |
-| Exigences | 🟠 | Les 7 exigences sont au stade de prototype ; la comparaison avec un profil de fabrication (DVER-005) est écrite et n'a tourné que sur des données faites par les tests. Aucune n'est validée. |
+| Fonction prévue | 🟠 | Écrit : la classification des constats avec des codes stables, l'identité de l'objet, la séparation du confirmé et du non concluant, le rapport canonique, le mode caviardé, le document de revue et la comparaison des mesures avec un profil de fabrication (`profile`). Non écrit : les contrôles eux-mêmes. |
+| Exigences | 🟠 | Sur les 26 exigences, 18 sont mises en œuvre, 7 sont au stade de prototype et 1 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
 
 ## 🎯 Présentation
 
