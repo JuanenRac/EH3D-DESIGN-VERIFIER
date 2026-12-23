@@ -9,11 +9,14 @@
 //! Exit codes: 0 pass, 1 fail (a confirmed failure), 2 the input or the arguments are unusable, 3 inconclusive (nothing confirmed wrong, but something could not be
 //! decided or a required area did not run).
 
+use crate::compare;
 use crate::config::Config;
 use crate::error::VerifyError;
+use crate::gather::{self, Source};
 use crate::report::{Report, Results, Verdict};
 use crate::review::{self, one_line};
 use eh3d_cli_kit::out::CheckedOut;
+use eh3d_i18n::Lang;
 use std::io::Write;
 use std::path::Path;
 
@@ -22,15 +25,23 @@ eh3d-design-verifier [--config FILE] <command>
 
   report [--redacted] <results.json>       gather the results of the checks into one report and give the verdict
                                            (--redacted prints only counts by code, severity and state, no names)
-  review [--redacted] <results.json>       write the review document: the verdict, the rules applied, the data used and the findings
+  review [--redacted] [--lang CODE] <results.json>
+                                           write the review document: the verdict, the rules applied, the data used and the findings
                                            (--redacted leaves out the design, the objects, the messages and the rule names)
+                                           (--lang: en, es, de, fr, it, ja, zh or pt; English when it is not given)
+  gather <design> <rule-version> [<area>=]<report.json>...
+                                           gather the JSON reports of the board tool (phoenix-erc/1, phoenix-check/1, phoenix-connectivity/1) into one results file
+                                           (the areas are schematic, rules and board; <area>= names another, such as manufacturing=dfm.json)
+  compare [--redacted] [--lang CODE] <old.json> <new.json>
+                                           the findings that are new, gone or changed between two results files, the areas no longer run and the verdict
+                                           (exit 1 when the design got worse)
   profile <results.json> <profile.json> <measurements.json>
                                            add to the results the findings of the measurements of the design against a manufacturing profile
                                            (a violation names the limit, its source and the remedy; a limit nobody measured is inconclusive)
                                            and print the report
   hash <results.json>                     print the SHA-256 of the canonical report (the same results give the same hash)
 
-Exit codes: 0 pass, 1 fail, 2 unusable input, 3 inconclusive.
+Exit codes: 0 pass, 1 fail, 2 unusable input, 3 inconclusive. `gather` exits 0 when it wrote the results, `compare` 0 when the design did not get worse and 1 when it did.
 ";
 
 /// Reads an input file by the rule of the suite (`eh3d-cli-kit`): only a regular file, never more than the limit, UTF-8.
@@ -118,6 +129,39 @@ fn print_report(out: &mut dyn Write, report: &Report) {
     let _ = writeln!(out, "# hash {}", report.hash);
 }
 
+/// The options `--redacted` and `--lang CODE` in any order before the files; what is left are the files.
+fn options<'a>(args: &[&'a str]) -> Result<(bool, Lang, Vec<&'a str>), Option<VerifyError>> {
+    let (mut redacted, mut lang, mut files) = (false, None, Vec::new());
+    let mut rest = args.iter();
+    while let Some(&arg) = rest.next() {
+        match arg {
+            "--redacted" if !redacted => redacted = true,
+            "--lang" if lang.is_none() => {
+                let code = rest.next().ok_or(None)?;
+                let found = Lang::ALL.into_iter().find(|l| l.code() == *code);
+                lang = Some(found.ok_or_else(|| {
+                    Some(VerifyError::BadInput(format!(
+                        "`{code}` is not a language of the suite: en, es, de, fr, it, ja, zh or pt"
+                    )))
+                })?);
+            }
+            _ if arg.starts_with("--") => return Err(None),
+            _ => files.push(arg),
+        }
+    }
+    Ok((redacted, lang.unwrap_or(Lang::En), files))
+}
+
+/// `area=path` chooses the area of a report; a path that only happens to hold `=` keeps it.
+fn area_and_path(argument: &str) -> (Option<&str>, &str) {
+    match argument.split_once('=') {
+        Some((area, path)) if !area.is_empty() && area.bytes().all(|b| b.is_ascii_lowercase()) => {
+            (Some(area), path)
+        }
+        _ => (None, argument),
+    }
+}
+
 fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Option<VerifyError>> {
     let mut args = args.to_vec();
     let mut config = Config::default();
@@ -129,7 +173,7 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Option<VerifyEr
             .map_err(Some)?;
         args.drain(..2);
     }
-    let load = |path: &String| -> Result<Report, Option<VerifyError>> {
+    let load = |path: &str| -> Result<Report, Option<VerifyError>> {
         let text = read_text(Path::new(path), config.max_file_bytes).map_err(Some)?;
         let results = Results::from_json(&text, &config).map_err(Some)?;
         Ok(Report::build(&results, &config))
@@ -169,15 +213,47 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Option<VerifyEr
             print_report(out, &report);
             Ok(exit_code(report.verdict))
         }
-        ["review", "--redacted", _] => {
-            let report = load(&args[2])?;
-            let _ = write!(out, "{}", review::render(&report, &config, true));
+        ["review", tail @ ..] => {
+            let (redacted, lang, files) = options(tail)?;
+            let [path] = files.as_slice() else {
+                return Err(None);
+            };
+            let report = load(path)?;
+            let text = review::render_in(&report, &config, redacted, lang);
+            let _ = write!(out, "{text}");
             Ok(exit_code(report.verdict))
         }
-        ["review", _] => {
-            let report = load(&args[1])?;
-            let _ = write!(out, "{}", review::render(&report, &config, false));
-            Ok(exit_code(report.verdict))
+        ["compare", tail @ ..] => {
+            let (redacted, lang, files) = options(tail)?;
+            let [old, new] = files.as_slice() else {
+                return Err(None);
+            };
+            let (old, new) = (load(old)?, load(new)?);
+            if old.design != new.design {
+                return Err(Some(VerifyError::BadInput(
+                    "the two results files are of different designs".into(),
+                )));
+            }
+            let comparison = compare::compare(&old, &new, &config);
+            let _ = write!(out, "{}", compare::render(&comparison, lang, redacted));
+            Ok(i32::from(comparison.worse))
+        }
+        ["gather", design, version, first, others @ ..] => {
+            let mut read = Vec::new();
+            for argument in std::iter::once(first).chain(others) {
+                let (area, path) = area_and_path(argument);
+                let text = read_text(Path::new(path), config.max_file_bytes).map_err(Some)?;
+                read.push((area, text));
+            }
+            let sources: Vec<Source<'_>> = read
+                .iter()
+                .map(|(area, text)| Source { area: *area, text })
+                .collect();
+            let results = gather::gather(design, version, &sources, &config).map_err(Some)?;
+            let text = serde_json::to_string_pretty(&results)
+                .map_err(|e| Some(VerifyError::BadJson(e.to_string())))?;
+            let _ = writeln!(out, "{text}");
+            Ok(0)
         }
         ["hash", _] => {
             let report = load(&args[1])?;
@@ -281,6 +357,70 @@ mod tests {
         assert_eq!(call(&["review"]).0, 2);
         assert_eq!(call(&["review", "--redacted"]).0, 2);
         assert_eq!(call(&["review", "no-such-file.json"]).0, 2);
+    }
+
+    #[test]
+    fn the_review_is_written_in_the_language_asked_for() {
+        let work = tempfile::tempdir().unwrap();
+        let pass = file(
+            work.path(),
+            "pass.json",
+            format!(r#"{{"design":"d","rule_version":"r",{ALL}}}"#),
+        );
+        let (code, text, _) = call(&["review", "--lang", "es", &pass]);
+        assert_eq!(code, 0);
+        assert!(text.starts_with("# Revisión del diseño\n"), "{text}");
+        let (code, redacted, _) = call(&["review", "--redacted", "--lang", "pt", &pass]);
+        assert_eq!(code, 0);
+        assert!(redacted.contains("Veredito: aprovado"), "{redacted}");
+        assert!(!redacted.contains("Projeto:"), "{redacted}");
+        let (code, _, err) = call(&["review", "--lang", "xx", &pass]);
+        assert_eq!(code, 2);
+        assert!(err.contains("not a language"), "{err}");
+        assert_eq!(call(&["review", "--lang"]).0, 2);
+        assert_eq!(call(&["review", &pass, &pass]).0, 2);
+    }
+
+    #[test]
+    fn gathered_reports_feed_report_and_compare() {
+        let work = tempfile::tempdir().unwrap();
+        let clean = file(
+            work.path(),
+            "check.json",
+            r#"{"schema":"phoenix-check/1","passes":true,"confirmed":[],"inconclusive":[]}"#
+                .to_string(),
+        );
+        let broken = file(
+            work.path(),
+            "bad.json",
+            r#"{"schema":"phoenix-check/1","passes":false,"confirmed":[{"rank":5,"rule":"copper_clearance","code":"PHOENIX-CHECK-005","severity":"error","location":"net-x","detail":""}],"inconclusive":[]}"#
+                .to_string(),
+        );
+        let gathered = |report: &str| {
+            let manufacturing = format!("manufacturing={clean}");
+            let (code, text, err) = call(&["gather", "d", "r", report, &manufacturing]);
+            assert_eq!(code, 0, "{err}");
+            text
+        };
+        let old = file(work.path(), "old.json", gathered(&clean));
+        let new = file(work.path(), "new.json", gathered(&broken));
+        assert_eq!(call(&["report", &new]).0, 1);
+        let (code, text, _) = call(&["compare", &old, &new]);
+        assert_eq!(code, 1, "{text}");
+        assert!(
+            text.contains("+ PHOENIX-CHECK-005 error confirmed net-x"),
+            "{text}"
+        );
+        assert_eq!(call(&["compare", &new, &old]).0, 0);
+        let other = file(
+            work.path(),
+            "other.json",
+            r#"{"design":"e","rule_version":"r"}"#.to_string(),
+        );
+        assert_eq!(call(&["compare", &old, &other]).0, 2);
+        assert_eq!(call(&["compare", &old]).0, 2);
+        assert_eq!(call(&["gather", "d", "r"]).0, 2);
+        assert_eq!(call(&["gather", "d", "r", "no-such-file.json"]).0, 2);
     }
 
     #[test]

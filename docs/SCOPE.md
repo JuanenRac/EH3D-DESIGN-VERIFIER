@@ -12,7 +12,9 @@ The integral engineering verifier of the PHOENIX family: the electrical, geometr
 * Checks that each finding has a code of the form `PHOENIX-<AREA>-<NNN>` and names an object (or says that it is about the whole design), and reports the ones that do not.
 * Gives the verdict: fail when a failure is confirmed, inconclusive when something could not be decided a required area did not run, or a finding has a malformed code or names no object, pass otherwise; the exit code of the command follows the verdict.
 * Prints the canonical report (the same results give the same findings in the same order and the same hash), also redacted to counts only.
-* Writes the review document: the verdict, the rules applied, the data used, the version of the tool and the findings up to a limit set in the settings.
+* Writes the review document: the verdict, the rules applied, the data used, the version of the tool and the findings up to a limit set in the settings, in any of the eight languages of the suite.
+* Gathers the JSON reports of the board tool (schematic check, design rules and connectivity) into one results file.
+* Says what changed between two results files of the same design and whether it got worse.
 * Runs a seeded twin of the checks with injectable faults and a recovery that runs an area again and never hides a confirmed error.
 
 ## What it will not do

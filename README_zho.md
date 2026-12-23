@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-160-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-170-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**诚实性核对 - 今天真正能运行的内容：** 一个 Rust 库和一个命令行，从 JSON 文件汇集设计的检查结果，核对每条发现都有格式正确的代码并指明其对象，然后给出结论：有已确认的失败则为失败，有无法判定的内容或必需区域未运行则为无法判定，否则为通过。报告是规范化的（相同的结果得到相同的报告和相同的哈希），也可以只输出计数的脱敏版本。评审文档（`review`，也可用 `--redacted`）把结论、所应用的规则、所用的数据和各项发现写成可归档、可签署的文本。所有这些只用自身测试生成的数据运行过。尚不存在：检查本身，以及与制造配置文件的比较。 代码格式错误或未指明对象的发现项永远不会得到“通过”：结论为无法判定（`faulty_findings_block_pass`）。
+**诚实性核对 - 今天真正能运行的内容：** 一个 Rust 库和一个命令行，从 JSON 文件汇集设计的检查结果，核对每条发现都有格式正确的代码并指明其对象，然后给出结论：有已确认的失败则为失败，有无法判定的内容或必需区域未运行则为无法判定，否则为通过。报告是规范化的（相同的结果得到相同的报告和相同的哈希），也可以只输出计数的脱敏版本。评审文档（`review`，也可用 `--redacted`）把结论、所应用的规则、所用的数据和各项发现写成可归档、可签署的文本。所有这些只用自身测试生成的数据运行过。尚不存在：检查本身。 代码格式错误或未指明对象的发现项永远不会得到“通过”：结论为无法判定（`faulty_findings_block_pass`）。它还能把电路板工具的 JSON 报告汇集成一个结果文件（`gather`），说明两个结果文件之间的变化（`compare`：新增、消失和改变的发现项，不再运行的区域以及结论），并用套件的八种语言写出评审文档和比较结果（`--lang`）。报告格式按照电路板工具的代码读取，只用测试编写的文件试过。
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | 版本 | `0.0.9` |
 | 成熟度 | 脚手架 |
-| 测试 | 160 |
+| 测试 | 170 |
 | 技术栈 | Rust, Python 3.10+ |
 | 真实硬件 | 尚未在硬件上运行 |
 
@@ -52,10 +52,10 @@ GPL-3.0-or-later - see LICENSE
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 仓库检查 | 🟡 | 仓库检查、图片检查以及基础部分的 68 个测试都在 CI 中运行并通过。 |
-| 测试 | 🟡 | Rust 代码的 92 个测试和基础部分的 68 个测试在计算机上通过。它们只使用测试自己生成的数据。其中包括对套件的检查的固定种子模拟，含注入故障与恢复。 |
+| 测试 | 🟡 | Rust 代码的 102 个测试和基础部分的 68 个测试在计算机上通过。它们只使用测试自己生成的数据。其中包括对套件的检查的固定种子模拟，含注入故障与恢复。 |
 | 真实硬件 | 🟠 | 没有在任何机床或电路板上运行过：这里没有任何内容在硬件上试过。 |
 | 计划的功能 | 🟠 | 已编写：用稳定代码对发现分类、对象身份、已确认与无法判定的区分、规范化报告、脱敏模式、评审文档，以及测量值与制造配置文件的比较（`profile`）。未编写：检查本身。 |
-| 需求 | 🟠 | 在 26 项需求中，18 项已实现，7 项处于原型阶段，1 项仅为计划；没有一项已验证，所有内容都只用测试生成的数据运行过。 |
+| 需求 | 🟠 | 在 29 项需求中，21 项已实现，8 项处于原型阶段，0 项仅为计划；没有一项已验证，所有内容都只用测试生成的数据运行过。 |
 
 ## 🎯 概述
 
@@ -89,7 +89,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 测试
 
-代码有 92 个测试（`cargo test`），基础部分有 68 个（`python -I -m unittest discover -s tools -p "test_*.py"`）；全部在计算机上通过。CI 运行仓库检查、图片检查、基础部分的测试，并对 Rust 代码在 Linux 和 Windows 上运行格式检查、把警告当作错误的 clippy 以及测试。
+代码有 102 个测试（`cargo test`），基础部分有 68 个（`python -I -m unittest discover -s tools -p "test_*.py"`）；全部在计算机上通过。CI 运行仓库检查、图片检查、基础部分的测试，并对 Rust 代码在 Linux 和 Windows 上运行格式检查、把警告当作错误的 clippy 以及测试。
 
 ## 🏗️ 构建与发布
 

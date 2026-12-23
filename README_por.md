@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-160-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-170-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Verificação de honestidade - o que corre hoje:** uma biblioteca Rust e uma linha de comandos que reúnem, de um ficheiro JSON, os resultados das verificações de um projeto, confirmam que cada achado tem um código bem formado e nomeia o seu objeto, e dão um veredicto: falha se uma falha estiver confirmada, inconclusivo se algo não pôde ser decidido ou uma área exigida não correu, e aprovado nos restantes casos. O relatório é canónico (os mesmos resultados dão o mesmo relatório e o mesmo hash) e pode ser impresso censurado, só com contagens. O documento de revisão (`review`, também `--redacted`) escreve o veredicto, as regras aplicadas, os dados usados e os achados como texto para arquivar e assinar. Tudo correu apenas com dados feitos pelos próprios testes. O que não existe: as verificações em si e a comparação com um perfil de fabrico. Uma constatação com um código mal formado, ou sobre um objeto que não nomeia, nunca dá aprovação: o veredito fica então inconclusivo (`faulty_findings_block_pass`).
+**Verificação de honestidade - o que corre hoje:** uma biblioteca Rust e uma linha de comandos que reúnem, de um ficheiro JSON, os resultados das verificações de um projeto, confirmam que cada achado tem um código bem formado e nomeia o seu objeto, e dão um veredicto: falha se uma falha estiver confirmada, inconclusivo se algo não pôde ser decidido ou uma área exigida não correu, e aprovado nos restantes casos. O relatório é canónico (os mesmos resultados dão o mesmo relatório e o mesmo hash) e pode ser impresso censurado, só com contagens. O documento de revisão (`review`, também `--redacted`) escreve o veredicto, as regras aplicadas, os dados usados e os achados como texto para arquivar e assinar. Tudo correu apenas com dados feitos pelos próprios testes. O que não existe: as verificações em si. Uma constatação com um código mal formado, ou sobre um objeto que não nomeia, nunca dá aprovação: o veredito fica então inconclusivo (`faulty_findings_block_pass`). Também reúne os relatórios JSON da ferramenta de placas num ficheiro de resultados (`gather`), diz o que mudou entre dois ficheiros de resultados (`compare`: achados novos, desaparecidos e alterados, áreas que deixaram de correr e o veredicto) e escreve a revisão e a comparação nas oito línguas da suite (`--lang`). Os formatos dos relatórios são lidos a partir do código da ferramenta de placas e só foram experimentados com ficheiros escritos pelos testes.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.0.9` |
 | Maturidade | Estrutura inicial |
-| Testes | 160 |
+| Testes | 170 |
 | Tecnologias | Rust, Python 3.10+ |
 | Em hardware real | Ainda não executado em hardware |
 
@@ -52,10 +52,10 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Verificações do repositório | 🟡 | A verificação do repositório, a das imagens e os 68 testes da base correm na CI e passam. |
-| Testes | 🟡 | Os 92 testes do código Rust e os 68 da base passam num computador. Usam apenas dados feitos pelos próprios testes. Incluem uma simulação com semente fixa de as verificações da suite, com falhas injetadas e recuperação. |
+| Testes | 🟡 | Os 102 testes do código Rust e os 68 da base passam num computador. Usam apenas dados feitos pelos próprios testes. Incluem uma simulação com semente fixa de as verificações da suite, com falhas injetadas e recuperação. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
 | Função planeada | 🟠 | Escrito: a classificação dos achados com códigos estáveis, a identidade do objeto, a separação entre confirmado e inconclusivo, o relatório canónico, o modo censurado, o documento de revisão e a comparação das medidas com um perfil de fabrico (`profile`). Por escrever: as verificações em si. |
-| Requisitos | 🟠 | Dos 26 requisitos, 18 estão implementados, 7 em protótipo e 1 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
+| Requisitos | 🟠 | Dos 29 requisitos, 21 estão implementados, 8 em protótipo e 0 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
 
 ## 🎯 Visão geral
 
@@ -89,7 +89,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Testes
 
-O código tem 92 testes (`cargo test`) e a base tem 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
+O código tem 102 testes (`cargo test`) e a base tem 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
 
 ## 🏗️ Compilação e publicação
 

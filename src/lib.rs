@@ -16,12 +16,15 @@
 #![warn(missing_docs)]
 
 pub mod cli;
+pub mod compare;
 pub mod config;
 pub mod error;
+pub mod gather;
 pub mod profile;
 pub mod report;
 pub mod review;
 pub mod simulation;
+mod words;
 
 pub use error::VerifyError;
 pub use report::{Report, Verdict};

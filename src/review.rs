@@ -12,12 +12,14 @@
 
 use crate::config::Config;
 use crate::report::{Finding, Report, Scope, Severity, State, Verdict};
+use crate::words::{self, say};
+use eh3d_i18n::Lang;
 use std::collections::BTreeMap;
 
 /// Text for a list: the items separated by commas, or `none`.
-fn list(items: &[String]) -> String {
+pub(crate) fn list(items: &[String], lang: Lang) -> String {
     if items.is_empty() {
-        "none".to_string()
+        lang.pick(&words::NONE).to_string()
     } else {
         items.join(", ")
     }
@@ -61,43 +63,43 @@ fn cell(text: &str) -> String {
     one_line(text).replace('\\', "\\\\").replace('|', "\\|")
 }
 
-fn verdict_word(verdict: Verdict) -> &'static str {
-    match verdict {
-        Verdict::Pass => "pass",
-        Verdict::Fail => "fail",
-        Verdict::Inconclusive => "inconclusive",
-    }
+pub(crate) fn verdict_word(verdict: Verdict, lang: Lang) -> &'static str {
+    lang.pick(match verdict {
+        Verdict::Pass => &words::PASS,
+        Verdict::Fail => &words::FAIL,
+        Verdict::Inconclusive => &words::INCONCLUSIVE,
+    })
 }
 
-fn severity_word(severity: Severity) -> &'static str {
-    match severity {
-        Severity::Error => "error",
-        Severity::Warning => "warning",
-        Severity::Info => "information",
-    }
+pub(crate) fn severity_word(severity: Severity, lang: Lang) -> &'static str {
+    lang.pick(match severity {
+        Severity::Error => &words::SEV_ERROR,
+        Severity::Warning => &words::SEV_WARNING,
+        Severity::Info => &words::SEV_INFO,
+    })
 }
 
-fn state_word(state: State) -> &'static str {
-    match state {
-        State::Confirmed => "confirmed",
-        State::Inconclusive => "inconclusive",
-    }
+pub(crate) fn state_word(state: State, lang: Lang) -> &'static str {
+    lang.pick(match state {
+        State::Confirmed => &words::CONFIRMED,
+        State::Inconclusive => &words::INCONCLUSIVE,
+    })
 }
 
-fn finding_line(f: &Finding) -> String {
+fn finding_line(f: &Finding, lang: Lang) -> String {
     let object = if f.scope == Scope::Design {
-        "(whole design)".to_string()
+        lang.pick(&words::WHOLE_DESIGN).to_string()
     } else {
         match f.object.as_deref().map(one_line) {
             Some(o) if !o.is_empty() => o,
-            _ => "(no object)".to_string(),
+            _ => lang.pick(&words::NO_OBJECT).to_string(),
         }
     };
     let message = one_line(&f.message);
     let mut line = format!(
         "- `{}` {} {}",
         crate::report::printable_code(&f.code),
-        state_word(f.state),
+        state_word(f.state, lang),
         object
     );
     if !message.is_empty() {
@@ -109,22 +111,27 @@ fn finding_line(f: &Finding) -> String {
 
 /// Write the review document of a report. With `redacted` set the design name, the objects, the messages and the names of the rules are left out.
 pub fn render(report: &Report, config: &Config, redacted: bool) -> String {
+    render_in(report, config, redacted, Lang::En)
+}
+
+/// [`render`] in one of the eight languages of the suite. The words that come from the results stay as they were written.
+pub fn render_in(report: &Report, config: &Config, redacted: bool, lang: Lang) -> String {
     let mut out: Vec<String> = Vec::new();
-    out.push("# Design review".to_string());
+    out.push(format!("# {}", lang.pick(&words::TITLE)));
     out.push(String::new());
     if !redacted {
-        out.push(format!("- Design: {}", one_line(&report.design)));
+        let design = one_line(&report.design);
+        out.push(format!("- {}", say(&words::DESIGN, lang, &[&design])));
     }
-    out.push(format!("- Verdict: {}", verdict_word(report.verdict)));
-    out.push(format!(
-        "- Rule version: {}",
-        printable_token(&report.rule_version)
+    let line = |text: &words::Text, value: &str| format!("- {}", say(text, lang, &[value]));
+    out.push(line(&words::VERDICT, verdict_word(report.verdict, lang)));
+    out.push(line(
+        &words::RULE_VERSION,
+        printable_token(&report.rule_version),
     ));
-    out.push(format!("- Report hash (SHA-256): {}", report.hash));
-    out.push(format!(
-        "- Tool: eh3d-design-verifier {}",
-        env!("CARGO_PKG_VERSION")
-    ));
+    out.push(line(&words::HASH, &report.hash));
+    let tool = format!("eh3d-design-verifier {}", env!("CARGO_PKG_VERSION"));
+    out.push(line(&words::TOOL, &tool));
 
     let count = |s: Severity| report.findings.iter().filter(|f| f.severity == s).count();
     let inconclusive = report
@@ -139,35 +146,34 @@ pub fn render(report: &Report, config: &Config, redacted: bool) -> String {
         .cloned()
         .collect();
     out.push(String::new());
-    out.push("## Data used".to_string());
+    out.push(format!("## {}", lang.pick(&words::DATA_USED)));
     out.push(String::new());
     let areas_run: Vec<String> = report
         .areas_run
         .iter()
         .map(|a| printable_token(a).to_string())
         .collect();
-    out.push(format!("- Areas run: {}", list(&areas_run)));
-    out.push(format!(
-        "- Areas required: {}",
-        list(&config.required_areas)
+    out.push(line(&words::AREAS_RUN, &list(&areas_run, lang)));
+    out.push(line(
+        &words::AREAS_REQUIRED,
+        &list(&config.required_areas, lang),
     ));
-    out.push(format!("- Required areas not run: {}", list(&not_run)));
-    out.push(format!(
-        "- Findings: {} (errors {}, warnings {}, information {}; inconclusive {})",
+    out.push(line(&words::AREAS_NOT_RUN, &list(&not_run, lang)));
+    let numbers = [
         report.findings.len(),
         count(Severity::Error),
         count(Severity::Warning),
         count(Severity::Info),
-        inconclusive
-    ));
-    out.push(format!(
-        "- Setting fail_on_warning: {}",
-        config.fail_on_warning
-    ));
+        inconclusive,
+    ]
+    .map(|n| n.to_string());
+    let numbers: Vec<&str> = numbers.iter().map(String::as_str).collect();
+    out.push(format!("- {}", say(&words::FINDINGS_LINE, lang, &numbers)));
+    out.push(line(&words::SETTING, &config.fail_on_warning.to_string()));
     out.push(String::new());
 
     if redacted {
-        out.push("## Counts".to_string());
+        out.push(format!("## {}", lang.pick(&words::COUNTS)));
         out.push(String::new());
         let mut rows: BTreeMap<(&str, Severity, State), usize> = BTreeMap::new();
         for f in &report.findings {
@@ -176,22 +182,28 @@ pub fn render(report: &Report, config: &Config, redacted: bool) -> String {
                 .or_insert(0) += 1;
         }
         if rows.is_empty() {
-            out.push("No findings were reported.".to_string());
+            out.push(lang.pick(&words::NO_FINDINGS).to_string());
         } else {
-            out.push("| Code | Severity | State | Findings |".to_string());
+            out.push(format!(
+                "| {} | {} | {} | {} |",
+                lang.pick(&words::COL_CODE),
+                lang.pick(&words::COL_SEVERITY),
+                lang.pick(&words::COL_STATE),
+                lang.pick(&words::COL_FINDINGS)
+            ));
             out.push("|---|---|---|---|".to_string());
             for ((code, severity, state), n) in rows {
                 out.push(format!(
                     "| {} | {} | {} | {} |",
                     cell(code),
-                    severity_word(severity),
-                    state_word(state),
+                    severity_word(severity, lang),
+                    state_word(state, lang),
                     n
                 ));
             }
         }
     } else {
-        out.push("## Rules applied".to_string());
+        out.push(format!("## {}", lang.pick(&words::RULES_APPLIED)));
         out.push(String::new());
         let mut rules: BTreeMap<(&str, &str), usize> = BTreeMap::new();
         for f in &report.findings {
@@ -200,13 +212,18 @@ pub fn render(report: &Report, config: &Config, redacted: bool) -> String {
                 .or_insert(0) += 1;
         }
         if rules.is_empty() {
-            out.push("No findings were reported.".to_string());
+            out.push(lang.pick(&words::NO_FINDINGS).to_string());
         } else {
-            out.push("| Rule | Code | Findings |".to_string());
+            out.push(format!(
+                "| {} | {} | {} |",
+                lang.pick(&words::COL_RULE),
+                lang.pick(&words::COL_CODE),
+                lang.pick(&words::COL_FINDINGS)
+            ));
             out.push("|---|---|---|".to_string());
             for ((rule, code), n) in rules {
                 let name = if one_line(rule).is_empty() {
-                    "(not stated)".to_string()
+                    lang.pick(&words::NOT_STATED).to_string()
                 } else {
                     cell(rule)
                 };
@@ -214,17 +231,17 @@ pub fn render(report: &Report, config: &Config, redacted: bool) -> String {
             }
         }
         out.push(String::new());
-        out.push("## Findings".to_string());
+        out.push(format!("## {}", lang.pick(&words::COL_FINDINGS)));
         out.push(String::new());
         if report.findings.is_empty() {
-            out.push("No findings were reported.".to_string());
+            out.push(lang.pick(&words::NO_FINDINGS).to_string());
         } else {
             let mut budget = config.review_max_findings;
             let mut listed = 0usize;
             for (severity, title) in [
-                (Severity::Error, "Errors"),
-                (Severity::Warning, "Warnings"),
-                (Severity::Info, "Information"),
+                (Severity::Error, &words::ERRORS),
+                (Severity::Warning, &words::WARNINGS),
+                (Severity::Info, &words::INFORMATION),
             ] {
                 let take: Vec<&Finding> = report
                     .findings
@@ -237,24 +254,19 @@ pub fn render(report: &Report, config: &Config, redacted: bool) -> String {
                 }
                 budget -= take.len();
                 listed += take.len();
-                out.push(format!("### {title}"));
+                out.push(format!("### {}", lang.pick(title)));
                 out.push(String::new());
                 for f in take {
-                    out.push(finding_line(f));
+                    out.push(finding_line(f, lang));
                 }
                 out.push(String::new());
             }
             let left = report.findings.len() - listed;
+            let limit = config.review_max_findings.to_string();
             if left == 1 {
-                out.push(format!(
-                    "1 more finding is not listed (review_max_findings = {}).",
-                    config.review_max_findings
-                ));
+                out.push(say(&words::MORE_ONE, lang, &[&limit]));
             } else if left > 1 {
-                out.push(format!(
-                    "{left} more findings are not listed (review_max_findings = {}).",
-                    config.review_max_findings
-                ));
+                out.push(say(&words::MORE_MANY, lang, &[&left.to_string(), &limit]));
             } else {
                 // the blank line after the last list is not needed
                 out.pop();
@@ -263,10 +275,10 @@ pub fn render(report: &Report, config: &Config, redacted: bool) -> String {
     }
 
     out.push(String::new());
-    out.push("## Problems found in the results".to_string());
+    out.push(format!("## {}", lang.pick(&words::PROBLEMS)));
     out.push(String::new());
     if report.problems.is_empty() {
-        out.push("None.".to_string());
+        out.push(lang.pick(&words::NO_PROBLEMS).to_string());
     } else {
         for p in &report.problems {
             if redacted {

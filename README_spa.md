@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-160-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-170-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Comprobación de honestidad - lo que se ejecuta hoy:** una biblioteca de Rust y una línea de comandos que reúnen de un fichero JSON los resultados de las comprobaciones de un diseño, comprueban que cada hallazgo tiene un código bien formado y nombra su objeto, y dan un veredicto: fallo si un fallo está confirmado, no concluyente si algo no pudo decidirse o no se ejecutó un área requerida, y correcto en otro caso. El informe es canónico (los mismos resultados dan el mismo informe y el mismo hash) y puede imprimirse censurado, solo con recuentos. El documento de revisión (`review`, también `--redacted`) escribe el veredicto, las reglas aplicadas, los datos usados y los hallazgos como texto para archivar y firmar. Todo se ha ejecutado solo con datos hechos por sus propias pruebas. Lo que no existe: las comprobaciones en sí y la comparación con un perfil de fabricación. Un hallazgo con un código mal formado, o sobre un objeto que no nombra, nunca da un aprobado: el veredicto queda entonces inconcluso (`faulty_findings_block_pass`).
+**Comprobación de honestidad - lo que se ejecuta hoy:** una biblioteca de Rust y una línea de comandos que reúnen de un fichero JSON los resultados de las comprobaciones de un diseño, comprueban que cada hallazgo tiene un código bien formado y nombra su objeto, y dan un veredicto: fallo si un fallo está confirmado, no concluyente si algo no pudo decidirse o no se ejecutó un área requerida, y correcto en otro caso. El informe es canónico (los mismos resultados dan el mismo informe y el mismo hash) y puede imprimirse censurado, solo con recuentos. El documento de revisión (`review`, también `--redacted`) escribe el veredicto, las reglas aplicadas, los datos usados y los hallazgos como texto para archivar y firmar. Todo se ha ejecutado solo con datos hechos por sus propias pruebas. Lo que no existe: las comprobaciones en sí. Un hallazgo con un código mal formado, o sobre un objeto que no nombra, nunca da un aprobado: el veredicto queda entonces inconcluso (`faulty_findings_block_pass`). También reúne los informes JSON de la herramienta de placas en un fichero de resultados (`gather`), dice qué cambió entre dos ficheros de resultados (`compare`: hallazgos nuevos, desaparecidos y modificados, áreas que ya no se ejecutan y el veredicto) y escribe la revisión y la comparación en los ocho idiomas de la suite (`--lang`). Los formatos de informe se leen según el código de la herramienta de placas y solo se han probado con ficheros escritos por las pruebas.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.0.9` |
 | Madurez | Andamiaje |
-| Pruebas | 160 |
+| Pruebas | 170 |
 | Pila tecnológica | Rust, Python 3.10+ |
 | En hardware real | Aún no se ha ejecutado en hardware |
 
@@ -52,10 +52,10 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 68 pruebas de la base se ejecutan en el CI y pasan. |
-| Pruebas | 🟡 | Las 92 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las comprobaciones de la suite, con fallos inyectados y recuperación. |
+| Pruebas | 🟡 | Las 102 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las comprobaciones de la suite, con fallos inyectados y recuperación. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
 | Función planificada | 🟠 | Escrito: la clasificación de hallazgos con códigos estables, la identidad del objeto, la separación de confirmado y no concluyente, el informe canónico, el modo censurado, el documento de revisión y la comparación de medidas con un perfil de fabricación (`profile`). Sin escribir: las comprobaciones en sí. |
-| Requisitos | 🟠 | De los 26 requisitos, 18 están implementados, 7 en prototipo y 1 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
+| Requisitos | 🟠 | De los 29 requisitos, 21 están implementados, 8 en prototipo y 0 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
 
 ## 🎯 Resumen
 
@@ -89,7 +89,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Pruebas
 
-El código tiene 92 pruebas (`cargo test`) y la base tiene 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
+El código tiene 102 pruebas (`cargo test`) y la base tiene 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
 
 ## 🏗️ Compilación y publicación
 

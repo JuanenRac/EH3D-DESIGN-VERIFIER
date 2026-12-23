@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-160-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-170-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Ehrlichkeitscheck - was heute tatsächlich läuft:** eine Rust-Bibliothek und eine Befehlszeile, die die Ergebnisse der Prüfungen eines Entwurfs aus einer JSON-Datei sammeln, prüfen, dass jeder Befund einen wohlgeformten Code hat und sein Objekt nennt, und ein Urteil fällen: fehlgeschlagen bei einem bestätigten Fehler, nicht entscheidbar, wenn etwas nicht entschieden werden konnte oder ein verlangter Bereich nicht lief, sonst bestanden. Der Bericht ist kanonisch (gleiche Ergebnisse ergeben denselben Bericht und denselben Hash) und kann geschwärzt, nur mit Zählungen, ausgegeben werden. Das Prüfdokument (`review`, auch `--redacted`) schreibt das Urteil, die angewandten Regeln, die verwendeten Daten und die Befunde als Text zum Ablegen und Unterschreiben. Alles lief nur mit Daten, die die eigenen Tests erzeugen. Es fehlen: die Prüfungen selbst und der Vergleich mit einem Fertigungsprofil. Ein Befund mit fehlerhaftem Code, oder über ein Objekt, das er nicht nennt, ergibt nie ein Bestanden: das Urteil ist dann nicht entscheidbar (`faulty_findings_block_pass`).
+**Ehrlichkeitscheck - was heute tatsächlich läuft:** eine Rust-Bibliothek und eine Befehlszeile, die die Ergebnisse der Prüfungen eines Entwurfs aus einer JSON-Datei sammeln, prüfen, dass jeder Befund einen wohlgeformten Code hat und sein Objekt nennt, und ein Urteil fällen: fehlgeschlagen bei einem bestätigten Fehler, nicht entscheidbar, wenn etwas nicht entschieden werden konnte oder ein verlangter Bereich nicht lief, sonst bestanden. Der Bericht ist kanonisch (gleiche Ergebnisse ergeben denselben Bericht und denselben Hash) und kann geschwärzt, nur mit Zählungen, ausgegeben werden. Das Prüfdokument (`review`, auch `--redacted`) schreibt das Urteil, die angewandten Regeln, die verwendeten Daten und die Befunde als Text zum Ablegen und Unterschreiben. Alles lief nur mit Daten, die die eigenen Tests erzeugen. Es fehlen: die Prüfungen selbst. Ein Befund mit fehlerhaftem Code, oder über ein Objekt, das er nicht nennt, ergibt nie ein Bestanden: das Urteil ist dann nicht entscheidbar (`faulty_findings_block_pass`). Außerdem sammelt es die JSON-Berichte des Leiterplattenwerkzeugs in einer Ergebnisdatei (`gather`), sagt, was sich zwischen zwei Ergebnisdateien geändert hat (`compare`: neue, verschwundene und geänderte Befunde, nicht mehr ausgeführte Bereiche und das Urteil), und schreibt Prüfdokument und Vergleich in den acht Sprachen der Suite (`--lang`). Die Berichtsformate sind nach dem Code des Leiterplattenwerkzeugs gelesen und nur mit Dateien erprobt, die die Tests geschrieben haben.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.0.9` |
 | Reifegrad | Gerüst |
-| Tests | 160 |
+| Tests | 170 |
 | Technologie-Stack | Rust, Python 3.10+ |
 | Auf echter Hardware | Noch nicht auf Hardware ausgeführt |
 
@@ -52,10 +52,10 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 68 Tests der Basis laufen in der CI und bestehen. |
-| Tests | 🟡 | Die 92 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen. Dazu gehört eine Simulation mit festem Seed für die Prüfungen der Suite, mit eingespeisten Fehlern und Wiederherstellung. |
+| Tests | 🟡 | Die 102 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen. Dazu gehört eine Simulation mit festem Seed für die Prüfungen der Suite, mit eingespeisten Fehlern und Wiederherstellung. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
 | Geplante Funktion | 🟠 | Geschrieben: die Einordnung der Befunde mit stabilen Codes, die Identität des Objekts, die Trennung von bestätigt und nicht entscheidbar, der kanonische Bericht, der geschwärzte Modus, das Prüfdokument und der Vergleich von Messwerten mit einem Fertigungsprofil (`profile`). Nicht geschrieben: die Prüfungen selbst. |
-| Anforderungen | 🟠 | Von den 26 Anforderungen sind 18 umgesetzt, 7 im Prototyp und 1 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
+| Anforderungen | 🟠 | Von den 29 Anforderungen sind 21 umgesetzt, 8 im Prototyp und 0 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
 
 ## 🎯 Überblick
 
@@ -89,7 +89,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Tests
 
-Der Code hat 92 Tests (`cargo test`), die Basis hat 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
+Der Code hat 102 Tests (`cargo test`), die Basis hat 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
 
 ## 🏗️ Build und Veröffentlichung
 

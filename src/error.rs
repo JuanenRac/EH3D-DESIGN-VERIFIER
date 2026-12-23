@@ -36,6 +36,9 @@ pub enum VerifyError {
     /// The results file is not valid JSON of the expected shape.
     #[error("the results file cannot be read: {0}")]
     BadJson(String),
+    /// The input is well formed but cannot be used.
+    #[error("{0}")]
+    BadInput(String),
     /// A bound of the configuration was exceeded.
     #[error("limit exceeded: {what}")]
     TooLarge {

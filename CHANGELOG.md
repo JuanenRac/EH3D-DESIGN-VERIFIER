@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `gather` puts the JSON reports of the board tool (`phoenix-erc/1`, `phoenix-check/1` and `phoenix-connectivity/1`) into one results file: each report marks its area as run, an area can be chosen for a report, and a report with an unknown format or field, or one that says it passes while it holds a proven error, is refused. The formats are read from the code of the board tool; no report of a real run has been gathered.
+- `compare` says what changed between two results files of the same design (new, gone and changed findings, areas no longer run and the verdict) and exits with 1 when the design got worse; `--redacted` leaves out the objects.
+- `review` and `compare` write their words in the eight languages of the suite with `--lang` (en, es, de, fr, it, ja, zh, pt of Portugal); the messages, rule names and objects stay as the checks wrote them. The translations have not been reviewed by a native speaker.
+
+### Fixed
+
+- The documents no longer say that the comparison with a manufacturing profile is not written.
+
 ## [0.0.9] - Shared command kit, one lint block and refreshed documents
 
 ### Changed
