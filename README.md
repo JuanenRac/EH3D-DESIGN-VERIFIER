@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-170-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-172-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Honesty check - what actually runs today:** a Rust library and a command line that gather the results of the checks of a design from a JSON file, check that every finding has a well-formed code and names its object, and give a verdict: fail when a failure is confirmed, inconclusive when something could not be decided or a required area did not run, pass otherwise. The report is canonical (the same results give the same report and the same hash) and can be printed redacted, with counts only. The review document (`review`, also `--redacted`) writes the verdict, the rules applied, the data used and the findings as text to file and sign. All of it has run only on data made by its own tests. What does not exist: the checks themselves. A finding with a malformed code, or about an object it does not name, never gives a pass: the verdict is then inconclusive (`faulty_findings_block_pass`). It also gathers the JSON reports of the board tool into one results file (`gather`), says what changed between two results files (`compare`: new, gone and changed findings, areas no longer run and the verdict) and writes the review and the comparison in the eight languages of the suite (`--lang`). The report formats are read from the code of the board tool and have only been tried on files written by the tests.
+**Honesty check - what actually runs today:** a Rust library and a command line that gather the results of the checks of a design from a JSON file, check that every finding has a well-formed code and names its object, and give a verdict: fail when a failure is confirmed, inconclusive when something could not be decided or a required area did not run, pass otherwise. The report is canonical (the same results give the same report and the same hash) and can be printed redacted, with counts only. The review document (`review`, also `--redacted`) writes the verdict, the rules applied, the data used and the findings as text to file and sign. All of it has run only on data made by its own tests. What does not exist: the checks themselves. A finding with a malformed code, or about an object it does not name, never gives a pass: the verdict is then inconclusive (`faulty_findings_block_pass`). It also gathers the JSON reports of the board tool into one results file (`gather`), says what changed between two results files (`compare`: new, gone and changed findings, areas no longer run and the verdict) and writes the review and the comparison in the eight languages of the suite (`--lang`). The report formats are read from the code of the board tool and have only been tried on files written by the tests. `gather --history` names the revision that was checked, taken from a history of EH3D-DESIGN-HISTORY after checking its chain, and `report --json` writes the report as JSON for another program.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.0` |
 | Maturity | Scaffolding |
-| Tests | 170 |
+| Tests | 172 |
 | Stack | Rust, Python 3.10+ |
 | On real hardware | Not run on hardware yet |
 
@@ -52,14 +52,14 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Repository checks | 🟡 | The repository check, the check of the pictures and the 68 tests of the base run in CI and pass. |
-| Tests | 🟡 | 102 tests of the Rust code and the 68 of the base pass on a computer. They use only data made by the tests themselves. They include a seeded simulation of the checks of the suite with injected faults and recovery. |
+| Tests | 🟡 | 104 tests of the Rust code and the 68 of the base pass on a computer. They use only data made by the tests themselves. They include a seeded simulation of the checks of the suite with injected faults and recovery. |
 | Real hardware | 🟠 | Not run on any machine or board: nothing here has been tried on hardware. |
 | Planned function | 🟠 | Written: the classification of findings with stable codes, the identity of the object, the separation of confirmed from inconclusive, the canonical report, the redacted mode, the review document and the comparison of measurements with a manufacturing profile (`profile`). Not written: the checks themselves. |
-| Requirements | 🟠 | Of the 29 requirements, 21 are implemented, 8 are at prototype and 0 are planned; none is validated, and everything has only run on data made by the tests. |
+| Requirements | 🟠 | Of the 31 requirements, 23 are implemented, 8 are at prototype and 0 are planned; none is validated, and everything has only run on data made by the tests. |
 
 ## 🎯 Overview
 
-* **What exists:** a library and a command line, without a window, that read the results of the checks, give the verdict (`report`, also `--redacted`), write the review document (`review`, also `--redacted`) and print the hash of the canonical report (`hash`). It also adds to the results the findings of the measurements of a design against a manufacturing profile (`profile`): a violation names the limit, its source and the remedy, and a limit that nobody measured is inconclusive. **Planned:** the checks, reading the measurements from a design and a kind of server task.
+* **What exists:** a library and a command line, without a window, that read the results of the checks, give the verdict (`report`, also `--redacted`), write the review document (`review`, also `--redacted`) and print the hash of the canonical report (`hash`). It also adds to the results the findings of the measurements of a design against a manufacturing profile (`profile`): a violation names the limit, its source and the remedy, and a limit that nobody measured is inconclusive. `gather --history` names the revision that was checked, taken from a history of EH3D-DESIGN-HISTORY after checking its chain, and `report --json` writes the report as JSON for another program. **Planned:** the checks, reading the measurements from a design and a kind of server task.
 
 ## 🧩 Role in EH3D
 
@@ -81,6 +81,8 @@ You need Python 3.10 or newer for the checks and a Rust toolchain for the code. 
 cargo build --release
 cargo test
 cargo run -- report <results.json>
+cargo run -- report --json <results.json>
+cargo run -- gather --history <history.json> <design> <rule-version> <report.json>
 python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
@@ -89,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Testing
 
-The code has 102 tests (`cargo test`) and the base has 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); all pass on a computer. The CI runs the repository check, the check of the pictures, the tests of the base and, for the Rust code, the format check, clippy with warnings as errors and the tests on Linux and Windows.
+The code has 104 tests (`cargo test`) and the base has 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); all pass on a computer. The CI runs the repository check, the check of the pictures, the tests of the base and, for the Rust code, the format check, clippy with warnings as errors and the tests on Linux and Windows.
 
 ## 🏗️ Build & Release
 
@@ -112,10 +114,11 @@ EH3D-DESIGN-VERIFIER/
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          relations with other repositories and the threat model
 │   ├── DECISIONS.md STATUS.md                   decisions that apply here and the honest status
 │   ├── NOT_YET.md RULES.md                      ideas left for later and rules for writing code
+│   ├── SUITE_FLOW.md                            one example project through five programs
 │   └── adr/                                     the accepted decision records
 ├── AGENTS.md                                    rules for anyone who changes the repository
 ├── src/                                         the library and the command line
-├── tests/                                       the check that keeps the register of requirements true
+├── tests/                                       tests, among them requirements and the flow
 ├── config/                                      the example settings file, every key with its default
 ├── Cargo.toml Cargo.lock deny.toml              Rust package and policy of the dependencies
 ├── rust-toolchain.toml                          the pinned Rust toolchain
@@ -158,6 +161,7 @@ README and texts exist in English, Spanish, French, Italian, German, Chinese, Ja
 * [Requirements](docs/REQUIREMENTS.md): the register of capabilities, the state of each and the test that shows it.
 * [Status](docs/STATUS.md): what exists, what is missing and what is still open.
 * [Not yet](docs/NOT_YET.md): good ideas that are left out of this version.
+* [Flow between the programs](docs/SUITE_FLOW.md): one example project through five programs of the suite, step by step.
 * [Rules for changing the repository](AGENTS.md): the rules for anyone who changes the repository.
 
 ## 🤝 Contributing & Community

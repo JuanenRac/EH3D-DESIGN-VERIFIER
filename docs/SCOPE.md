@@ -27,9 +27,9 @@ The integral engineering verifier of the PHOENIX family: the electrical, geometr
 
 ## Where it sits
 
-* **It reads:** a JSON file with the results of the checks and a settings file (`config/verifier.cfg` shows every key with its default).
+* **It reads:** a JSON file with the results of the checks, the JSON reports of the board tool, a history of EH3D-DESIGN-HISTORY and a settings file (`config/verifier.cfg` shows every key with its default).
 * **It writes:** the report, the redacted counts, the hash and the review document, to the standard output or to a file the person names; it never writes to the results it reads.
-* **It is read by:** nothing reads it yet: the server and the clients will read its report as a file once the checks exist.
+* **It is read by:** EH3D-DESIGN-EXPLORER and EH3D-PROJECT-PASSPORT read its JSON report as a file; the server and the clients will read its report as a file once the checks exist.
 * **It depends on:** nothing of the suite at build time; the checks it will gather come from EH3D-PHOENIX-PCB and the other engines.
 
 ## What it never decides

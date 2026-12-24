@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-170-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-172-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Verifica di onestà - cosa funziona oggi:** una libreria Rust e una riga di comando che raccolgono da un file JSON i risultati dei controlli di un progetto, verificano che ogni rilievo abbia un codice ben formato e nomini il suo oggetto, ed emettono un verdetto: fallito se un guasto è confermato, non conclusivo se qualcosa non ha potuto essere deciso o un'area richiesta non è stata eseguita, superato altrimenti. Il rapporto è canonico (gli stessi risultati danno lo stesso rapporto e lo stesso hash) e può essere stampato oscurato, con soli conteggi. Il documento di revisione (`review`, anche `--redacted`) scrive il verdetto, le regole applicate, i dati usati e i rilievi come testo da archiviare e firmare. Tutto è stato eseguito solo su dati prodotti dai propri test. Non esistono: i controlli veri e propri. Un rilievo con un codice mal formato, o su un oggetto che non nomina, non dà mai un superato: il verdetto resta allora non conclusivo (`faulty_findings_block_pass`). Raccoglie anche i rapporti JSON dello strumento per le schede in un file di risultati (`gather`), dice che cosa è cambiato tra due file di risultati (`compare`: rilievi nuovi, scomparsi e modificati, aree non più eseguite e verdetto) e scrive la revisione e il confronto nelle otto lingue della suite (`--lang`). I formati dei rapporti sono letti secondo il codice dello strumento per le schede e sono stati provati solo su file scritti dai test.
+**Verifica di onestà - cosa funziona oggi:** una libreria Rust e una riga di comando che raccolgono da un file JSON i risultati dei controlli di un progetto, verificano che ogni rilievo abbia un codice ben formato e nomini il suo oggetto, ed emettono un verdetto: fallito se un guasto è confermato, non conclusivo se qualcosa non ha potuto essere deciso o un'area richiesta non è stata eseguita, superato altrimenti. Il rapporto è canonico (gli stessi risultati danno lo stesso rapporto e lo stesso hash) e può essere stampato oscurato, con soli conteggi. Il documento di revisione (`review`, anche `--redacted`) scrive il verdetto, le regole applicate, i dati usati e i rilievi come testo da archiviare e firmare. Tutto è stato eseguito solo su dati prodotti dai propri test. Non esistono: i controlli veri e propri. Un rilievo con un codice mal formato, o su un oggetto che non nomina, non dà mai un superato: il verdetto resta allora non conclusivo (`faulty_findings_block_pass`). Raccoglie anche i rapporti JSON dello strumento per le schede in un file di risultati (`gather`), dice che cosa è cambiato tra due file di risultati (`compare`: rilievi nuovi, scomparsi e modificati, aree non più eseguite e verdetto) e scrive la revisione e il confronto nelle otto lingue della suite (`--lang`). I formati dei rapporti sono letti secondo il codice dello strumento per le schede e sono stati provati solo su file scritti dai test. `gather --history` indica la revisione controllata, presa da una cronologia di EH3D-DESIGN-HISTORY dopo averne verificato la catena, e `report --json` scrive il rapporto come JSON per un altro programma.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versione | `0.1.0` |
 | Maturità | Impalcatura |
-| Test | 170 |
+| Test | 172 |
 | Stack tecnologico | Rust, Python 3.10+ |
 | Su hardware reale | Non ancora eseguito su hardware |
 
@@ -52,14 +52,14 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 68 test della base girano nella CI e passano. |
-| Test | 🟡 | I 102 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di i controlli della suite, con guasti iniettati e ripristino. |
+| Test | 🟡 | I 104 test del codice Rust e i 68 della base passano su un computer. Usano solo dati prodotti dai test stessi. Includono una simulazione a seme fisso di i controlli della suite, con guasti iniettati e ripristino. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
 | Funzione pianificata | 🟠 | Scritto: la classificazione dei rilievi con codici stabili, l'identità dell'oggetto, la separazione di confermato e non conclusivo, il rapporto canonico, la modalità oscurata, il documento di revisione e il confronto delle misure con un profilo di produzione (`profile`). Non scritto: i controlli stessi. |
-| Requisiti | 🟠 | Dei 29 requisiti, 21 sono implementati, 8 a livello di prototipo e 0 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
+| Requisiti | 🟠 | Dei 31 requisiti, 23 sono implementati, 8 a livello di prototipo e 0 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
 
 ## 🎯 Panoramica
 
-* **Cosa esiste:** una libreria e una riga di comando, senza finestra, che leggono i risultati dei controlli, emettono il verdetto (`report`, anche `--redacted`), scrivono il documento di revisione (`review`, anche `--redacted`) e stampano l'hash del rapporto canonico (`hash`). Aggiunge anche ai risultati gli esiti delle misure di un progetto rispetto a un profilo di produzione (`profile`): una violazione indica il limite, la sua fonte e il rimedio, e un limite che nessuno ha misurato è non conclusivo. **Pianificato:** i controlli, la lettura delle misure da un progetto e un tipo di attività del server.
+* **Cosa esiste:** una libreria e una riga di comando, senza finestra, che leggono i risultati dei controlli, emettono il verdetto (`report`, anche `--redacted`), scrivono il documento di revisione (`review`, anche `--redacted`) e stampano l'hash del rapporto canonico (`hash`). Aggiunge anche ai risultati gli esiti delle misure di un progetto rispetto a un profilo di produzione (`profile`): una violazione indica il limite, la sua fonte e il rimedio, e un limite che nessuno ha misurato è non conclusivo. `gather --history` indica la revisione controllata, presa da una cronologia di EH3D-DESIGN-HISTORY dopo averne verificato la catena, e `report --json` scrive il rapporto come JSON per un altro programma. **Pianificato:** i controlli, la lettura delle misure da un progetto e un tipo di attività del server.
 
 ## 🧩 Ruolo in EH3D
 
@@ -81,6 +81,8 @@ Servono Python 3.10 o successivo per i controlli e una toolchain Rust per il cod
 cargo build --release
 cargo test
 cargo run -- report <results.json>
+cargo run -- report --json <results.json>
+cargo run -- gather --history <history.json> <design> <rule-version> <report.json>
 python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
@@ -89,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Test
 
-Il codice ha 102 test (`cargo test`) e la base ne ha 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); tutti passano su un computer. La CI esegue il controllo del repository, quello delle immagini, i test della base e, per il codice Rust, il controllo del formato, clippy con gli avvisi trattati come errori e i test su Linux e Windows.
+Il codice ha 104 test (`cargo test`) e la base ne ha 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); tutti passano su un computer. La CI esegue il controllo del repository, quello delle immagini, i test della base e, per il codice Rust, il controllo del formato, clippy con gli avvisi trattati come errori e i test su Linux e Windows.
 
 ## 🏗️ Compilazione e rilascio
 
@@ -112,10 +114,11 @@ EH3D-DESIGN-VERIFIER/
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          relazioni con altri repository e modello delle minacce
 │   ├── DECISIONS.md STATUS.md                   decisioni applicabili qui e stato onesto
 │   ├── NOT_YET.md RULES.md                      idee per dopo e regole per scrivere il codice
+│   ├── SUITE_FLOW.md                            un progetto di esempio attraverso cinque programmi
 │   └── adr/                                     i registri delle decisioni accettate
 ├── AGENTS.md                                    regole per chi modifica il repository
 ├── src/                                         la libreria e la riga di comando
-├── tests/                                       il test che mantiene vero il registro dei requisiti
+├── tests/                                       test, tra cui requisiti e flusso
 ├── config/                                      il file di impostazioni di esempio, ogni chiave con il suo valore predefinito
 ├── Cargo.toml Cargo.lock deny.toml              pacchetto Rust e politica delle dipendenze
 ├── rust-toolchain.toml                          la toolchain Rust fissata
@@ -158,6 +161,7 @@ Il README e i testi esistono in inglese, spagnolo, francese, italiano, tedesco, 
 * [Requisiti](docs/REQUIREMENTS.md): il registro delle capacità, lo stato di ciascuna e il test che la mostra.
 * [Stato](docs/STATUS.md): cosa esiste, cosa manca e cosa è ancora aperto.
 * [Non ancora](docs/NOT_YET.md): buone idee lasciate fuori da questa versione.
+* [Flusso tra i programmi](docs/SUITE_FLOW.md): un progetto di esempio attraverso cinque programmi della suite, passo per passo.
 * [Regole per modificare il repository](AGENTS.md): le regole per chi modifica il repository.
 
 ## 🤝 Contribuire e comunità

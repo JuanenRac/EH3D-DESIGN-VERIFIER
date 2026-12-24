@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-170-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-172-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Vérification d'honnêteté - ce qui tourne aujourd'hui :** une bibliothèque Rust et une ligne de commande qui rassemblent d'un fichier JSON les résultats des contrôles d'une conception, vérifient que chaque constat a un code bien formé et nomme son objet, et rendent un verdict : échec si un échec est confirmé, non concluant si quelque chose n'a pu être tranché ou si une zone requise n'a pas tourné, réussite sinon. Le rapport est canonique (les mêmes résultats donnent le même rapport et le même hash) et peut être imprimé caviardé, avec des comptes seulement. Le document de revue (`review`, aussi `--redacted`) écrit le verdict, les règles appliquées, les données utilisées et les constats sous forme de texte à archiver et à signer. Tout n'a tourné que sur des données faites par ses propres tests. N'existent pas : les contrôles eux-mêmes. Un constat au code mal formé, ou sur un objet qu'il ne nomme pas, ne donne jamais une réussite : le verdict est alors non concluant (`faulty_findings_block_pass`). Elle rassemble aussi les rapports JSON de l'outil de circuits dans un fichier de résultats (`gather`), dit ce qui a changé entre deux fichiers de résultats (`compare` : constats nouveaux, disparus et modifiés, zones qui ne tournent plus et verdict) et écrit la revue et la comparaison dans les huit langues de la suite (`--lang`). Les formats de rapport sont lus d'après le code de l'outil de circuits et n'ont été essayés que sur des fichiers écrits par les tests.
+**Vérification d'honnêteté - ce qui tourne aujourd'hui :** une bibliothèque Rust et une ligne de commande qui rassemblent d'un fichier JSON les résultats des contrôles d'une conception, vérifient que chaque constat a un code bien formé et nomme son objet, et rendent un verdict : échec si un échec est confirmé, non concluant si quelque chose n'a pu être tranché ou si une zone requise n'a pas tourné, réussite sinon. Le rapport est canonique (les mêmes résultats donnent le même rapport et le même hash) et peut être imprimé caviardé, avec des comptes seulement. Le document de revue (`review`, aussi `--redacted`) écrit le verdict, les règles appliquées, les données utilisées et les constats sous forme de texte à archiver et à signer. Tout n'a tourné que sur des données faites par ses propres tests. N'existent pas : les contrôles eux-mêmes. Un constat au code mal formé, ou sur un objet qu'il ne nomme pas, ne donne jamais une réussite : le verdict est alors non concluant (`faulty_findings_block_pass`). Elle rassemble aussi les rapports JSON de l'outil de circuits dans un fichier de résultats (`gather`), dit ce qui a changé entre deux fichiers de résultats (`compare` : constats nouveaux, disparus et modifiés, zones qui ne tournent plus et verdict) et écrit la revue et la comparaison dans les huit langues de la suite (`--lang`). Les formats de rapport sont lus d'après le code de l'outil de circuits et n'ont été essayés que sur des fichiers écrits par les tests. `gather --history` nomme la révision contrôlée, prise d'un historique d'EH3D-DESIGN-HISTORY après vérification de sa chaîne, et `report --json` écrit le rapport en JSON pour un autre programme.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.0` |
 | Maturité | Échafaudage |
-| Tests | 170 |
+| Tests | 172 |
 | Pile technique | Rust, Python 3.10+ |
 | Sur du matériel réel | Pas encore exécuté sur du matériel |
 
@@ -52,14 +52,14 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des images et les 68 tests de la base tournent dans la CI et réussissent. |
-| Tests | 🟡 | Les 102 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les vérifications de la suite, avec pannes injectées et reprise. |
+| Tests | 🟡 | Les 104 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les vérifications de la suite, avec pannes injectées et reprise. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
 | Fonction prévue | 🟠 | Écrit : la classification des constats avec des codes stables, l'identité de l'objet, la séparation du confirmé et du non concluant, le rapport canonique, le mode caviardé, le document de revue et la comparaison des mesures avec un profil de fabrication (`profile`). Non écrit : les contrôles eux-mêmes. |
-| Exigences | 🟠 | Sur les 29 exigences, 21 sont mises en œuvre, 8 sont au stade de prototype et 0 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
+| Exigences | 🟠 | Sur les 31 exigences, 23 sont mises en œuvre, 8 sont au stade de prototype et 0 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
 
 ## 🎯 Présentation
 
-* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui lisent les résultats des contrôles, rendent le verdict (`report`, aussi `--redacted`), écrivent le document de revue (`review`, aussi `--redacted`) et affichent le hash du rapport canonique (`hash`). Elle ajoute aussi aux résultats les constats des mesures d'une conception face à un profil de fabrication (`profile`) : une violation nomme la limite, sa source et le remède, et une limite que personne n'a mesurée est non concluante. **Prévu :** les contrôles, la lecture des mesures depuis une conception et un type de tâche du serveur.
+* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui lisent les résultats des contrôles, rendent le verdict (`report`, aussi `--redacted`), écrivent le document de revue (`review`, aussi `--redacted`) et affichent le hash du rapport canonique (`hash`). Elle ajoute aussi aux résultats les constats des mesures d'une conception face à un profil de fabrication (`profile`) : une violation nomme la limite, sa source et le remède, et une limite que personne n'a mesurée est non concluante. `gather --history` nomme la révision contrôlée, prise d'un historique d'EH3D-DESIGN-HISTORY après vérification de sa chaîne, et `report --json` écrit le rapport en JSON pour un autre programme. **Prévu :** les contrôles, la lecture des mesures depuis une conception et un type de tâche du serveur.
 
 ## 🧩 Rôle dans EH3D
 
@@ -81,6 +81,8 @@ Il faut Python 3.10 ou plus récent pour les contrôles et une chaîne d'outils 
 cargo build --release
 cargo test
 cargo run -- report <results.json>
+cargo run -- report --json <results.json>
+cargo run -- gather --history <history.json> <design> <rule-version> <report.json>
 python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
@@ -89,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Tests
 
-Le code a 102 tests (`cargo test`) et la base en a 68 (`python -I -m unittest discover -s tools -p "test_*.py"`) ; tous réussissent sur un ordinateur. La CI exécute le contrôle du dépôt, celui des images, les tests de la base et, pour le code Rust, la vérification du format, clippy avec les avertissements traités comme des erreurs et les tests sous Linux et Windows.
+Le code a 104 tests (`cargo test`) et la base en a 68 (`python -I -m unittest discover -s tools -p "test_*.py"`) ; tous réussissent sur un ordinateur. La CI exécute le contrôle du dépôt, celui des images, les tests de la base et, pour le code Rust, la vérification du format, clippy avec les avertissements traités comme des erreurs et les tests sous Linux et Windows.
 
 ## 🏗️ Compilation et publication
 
@@ -112,10 +114,11 @@ EH3D-DESIGN-VERIFIER/
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          relations avec d'autres dépôts et modèle de menaces
 │   ├── DECISIONS.md STATUS.md                   décisions applicables ici et état honnête
 │   ├── NOT_YET.md RULES.md                      idées pour plus tard et règles d'écriture du code
+│   ├── SUITE_FLOW.md                            un projet d'exemple à travers cinq programmes
 │   └── adr/                                     les décisions acceptées
 ├── AGENTS.md                                    règles pour quiconque modifie le dépôt
 ├── src/                                         la bibliothèque et la ligne de commande
-├── tests/                                       le test qui garde vrai le registre des exigences
+├── tests/                                       tests, dont les exigences et le flux
 ├── config/                                      le fichier de réglages d'exemple, chaque clé avec sa valeur par défaut
 ├── Cargo.toml Cargo.lock deny.toml              paquet Rust et politique des dépendances
 ├── rust-toolchain.toml                          la toolchain Rust épinglée
@@ -158,6 +161,7 @@ Le README et les textes existent en anglais, espagnol, français, italien, allem
 * [Exigences](docs/REQUIREMENTS.md): le registre des capacités, l'état de chacune et le test qui la montre.
 * [État](docs/STATUS.md): ce qui existe, ce qui manque et ce qui reste ouvert.
 * [Pas encore](docs/NOT_YET.md): de bonnes idées laissées de côté dans cette version.
+* [Flux entre les programmes](docs/SUITE_FLOW.md): un projet d'exemple à travers cinq programmes de la suite, étape par étape.
 * [Règles pour modifier le dépôt](AGENTS.md): les règles pour qui modifie le dépôt.
 
 ## 🤝 Contribuer et communauté

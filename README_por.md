@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-170-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-172-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Verificação de honestidade - o que corre hoje:** uma biblioteca Rust e uma linha de comandos que reúnem, de um ficheiro JSON, os resultados das verificações de um projeto, confirmam que cada achado tem um código bem formado e nomeia o seu objeto, e dão um veredicto: falha se uma falha estiver confirmada, inconclusivo se algo não pôde ser decidido ou uma área exigida não correu, e aprovado nos restantes casos. O relatório é canónico (os mesmos resultados dão o mesmo relatório e o mesmo hash) e pode ser impresso censurado, só com contagens. O documento de revisão (`review`, também `--redacted`) escreve o veredicto, as regras aplicadas, os dados usados e os achados como texto para arquivar e assinar. Tudo correu apenas com dados feitos pelos próprios testes. O que não existe: as verificações em si. Uma constatação com um código mal formado, ou sobre um objeto que não nomeia, nunca dá aprovação: o veredito fica então inconclusivo (`faulty_findings_block_pass`). Também reúne os relatórios JSON da ferramenta de placas num ficheiro de resultados (`gather`), diz o que mudou entre dois ficheiros de resultados (`compare`: achados novos, desaparecidos e alterados, áreas que deixaram de correr e o veredicto) e escreve a revisão e a comparação nas oito línguas da suite (`--lang`). Os formatos dos relatórios são lidos a partir do código da ferramenta de placas e só foram experimentados com ficheiros escritos pelos testes.
+**Verificação de honestidade - o que corre hoje:** uma biblioteca Rust e uma linha de comandos que reúnem, de um ficheiro JSON, os resultados das verificações de um projeto, confirmam que cada achado tem um código bem formado e nomeia o seu objeto, e dão um veredicto: falha se uma falha estiver confirmada, inconclusivo se algo não pôde ser decidido ou uma área exigida não correu, e aprovado nos restantes casos. O relatório é canónico (os mesmos resultados dão o mesmo relatório e o mesmo hash) e pode ser impresso censurado, só com contagens. O documento de revisão (`review`, também `--redacted`) escreve o veredicto, as regras aplicadas, os dados usados e os achados como texto para arquivar e assinar. Tudo correu apenas com dados feitos pelos próprios testes. O que não existe: as verificações em si. Uma constatação com um código mal formado, ou sobre um objeto que não nomeia, nunca dá aprovação: o veredito fica então inconclusivo (`faulty_findings_block_pass`). Também reúne os relatórios JSON da ferramenta de placas num ficheiro de resultados (`gather`), diz o que mudou entre dois ficheiros de resultados (`compare`: achados novos, desaparecidos e alterados, áreas que deixaram de correr e o veredicto) e escreve a revisão e a comparação nas oito línguas da suite (`--lang`). Os formatos dos relatórios são lidos a partir do código da ferramenta de placas e só foram experimentados com ficheiros escritos pelos testes. `gather --history` indica a revisão verificada, retirada de um histórico do EH3D-DESIGN-HISTORY depois de verificar a sua cadeia, e `report --json` escreve o relatório em JSON para outro programa.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versão | `0.1.0` |
 | Maturidade | Estrutura inicial |
-| Testes | 170 |
+| Testes | 172 |
 | Tecnologias | Rust, Python 3.10+ |
 | Em hardware real | Ainda não executado em hardware |
 
@@ -52,14 +52,14 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Verificações do repositório | 🟡 | A verificação do repositório, a das imagens e os 68 testes da base correm na CI e passam. |
-| Testes | 🟡 | Os 102 testes do código Rust e os 68 da base passam num computador. Usam apenas dados feitos pelos próprios testes. Incluem uma simulação com semente fixa de as verificações da suite, com falhas injetadas e recuperação. |
+| Testes | 🟡 | Os 104 testes do código Rust e os 68 da base passam num computador. Usam apenas dados feitos pelos próprios testes. Incluem uma simulação com semente fixa de as verificações da suite, com falhas injetadas e recuperação. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
 | Função planeada | 🟠 | Escrito: a classificação dos achados com códigos estáveis, a identidade do objeto, a separação entre confirmado e inconclusivo, o relatório canónico, o modo censurado, o documento de revisão e a comparação das medidas com um perfil de fabrico (`profile`). Por escrever: as verificações em si. |
-| Requisitos | 🟠 | Dos 29 requisitos, 21 estão implementados, 8 em protótipo e 0 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
+| Requisitos | 🟠 | Dos 31 requisitos, 23 estão implementados, 8 em protótipo e 0 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
 
 ## 🎯 Visão geral
 
-* **O que existe:** uma biblioteca e uma linha de comandos, sem janela, que leem os resultados das verificações, dão o veredicto (`report`, também `--redacted`), escrevem o documento de revisão (`review`, também `--redacted`) e mostram o hash do relatório canónico (`hash`). Acrescenta também aos resultados os achados das medições de um projeto face a um perfil de fabrico (`profile`): uma violação nomeia o limite, a sua fonte e o remédio, e um limite que ninguém mediu é inconclusivo. **Planeado:** as verificações, a leitura das medições a partir de um projeto e um tipo de tarefa do servidor.
+* **O que existe:** uma biblioteca e uma linha de comandos, sem janela, que leem os resultados das verificações, dão o veredicto (`report`, também `--redacted`), escrevem o documento de revisão (`review`, também `--redacted`) e mostram o hash do relatório canónico (`hash`). Acrescenta também aos resultados os achados das medições de um projeto face a um perfil de fabrico (`profile`): uma violação nomeia o limite, a sua fonte e o remédio, e um limite que ninguém mediu é inconclusivo. `gather --history` indica a revisão verificada, retirada de um histórico do EH3D-DESIGN-HISTORY depois de verificar a sua cadeia, e `report --json` escreve o relatório em JSON para outro programa. **Planeado:** as verificações, a leitura das medições a partir de um projeto e um tipo de tarefa do servidor.
 
 ## 🧩 Papel no EH3D
 
@@ -81,6 +81,8 @@ Precisa de Python 3.10 ou superior para as verificações e de uma cadeia de fer
 cargo build --release
 cargo test
 cargo run -- report <results.json>
+cargo run -- report --json <results.json>
+cargo run -- gather --history <history.json> <design> <rule-version> <report.json>
 python -I tools/ci_validate.py
 python -I tools/make_architecture.py --check
 python -I tools/make_structure.py --check --readmes
@@ -89,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Testes
 
-O código tem 102 testes (`cargo test`) e a base tem 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
+O código tem 104 testes (`cargo test`) e a base tem 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
 
 ## 🏗️ Compilação e publicação
 
@@ -112,10 +114,11 @@ EH3D-DESIGN-VERIFIER/
 │   ├── DEPENDENCIES.md THREAT_MODEL.md          relações com outros repositórios e modelo de ameaças
 │   ├── DECISIONS.md STATUS.md                   decisões que se aplicam aqui e estado honesto
 │   ├── NOT_YET.md RULES.md                      ideias para mais tarde e regras para escrever código
+│   ├── SUITE_FLOW.md                            um projeto de exemplo através de cinco programas
 │   └── adr/                                     os registos das decisões aceites
 ├── AGENTS.md                                    regras para quem altera o repositório
 ├── src/                                         a biblioteca e a linha de comandos
-├── tests/                                       o teste que mantém verdadeiro o registo de requisitos
+├── tests/                                       testes, entre eles requisitos e fluxo
 ├── config/                                      o ficheiro de definições de exemplo, cada chave com o seu valor por defeito
 ├── Cargo.toml Cargo.lock deny.toml              pacote Rust e política das dependências
 ├── rust-toolchain.toml                          a toolchain de Rust fixada
@@ -158,6 +161,7 @@ O README e os textos existem em inglês, espanhol, francês, italiano, alemão, 
 * [Requisitos](docs/REQUIREMENTS.md): o registo das capacidades, o estado de cada uma e o teste que a mostra.
 * [Estado](docs/STATUS.md): o que existe, o que falta e o que continua em aberto.
 * [Ainda não](docs/NOT_YET.md): boas ideias que ficam fora desta versão.
+* [Fluxo entre os programas](docs/SUITE_FLOW.md): um projeto de exemplo através de cinco programas da suite, passo a passo.
 * [Regras para alterar o repositório](AGENTS.md): as regras para quem altera o repositório.
 
 ## 🤝 Contribuir e comunidade
