@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **The review names the revision it checked:** `gather --history` takes it from a history of EH3D-DESIGN-HISTORY after checking its chain; the results, the report, its hash and the review document carry it.
+- **`report --json`:** the report as JSON, for another program to read.
+- **An example of the flow between the programs of the suite** (`docs/SUITE_FLOW.md`), with a test of the step of this program.
+
 ### Changed
 
 - **One word for one thing in the translations:** Spanish says "archivo" (it said "fichero" in places); Chinese says "机器" for the machine. The term the suite already used most was taken; no native speaker reviewed it.

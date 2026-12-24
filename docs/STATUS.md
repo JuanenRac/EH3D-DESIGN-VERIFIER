@@ -6,7 +6,7 @@ EH3D-DESIGN-VERIFIER is early code on a computer: a Rust library and a command l
 
 ## Capabilities
 
-The official state of each capability is in `REQUIREMENTS.md`. The register has 29 requirements: 21 implemented, 8 prototype, 0 planned and 0 validated. By progress: 21 done, 8 partial, 0 pending and 0 blocked. This page never states a state that `REQUIREMENTS.md` does not.
+The official state of each capability is in `REQUIREMENTS.md`. The register has 31 requirements: 23 implemented, 8 prototype, 0 planned and 0 validated. By progress: 23 done, 8 partial, 0 pending and 0 blocked. This page never states a state that `REQUIREMENTS.md` does not.
 
 ## Open questions
 

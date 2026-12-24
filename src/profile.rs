@@ -382,6 +382,7 @@ mod tests {
                 .map(|s| s.to_string())
                 .collect(),
             findings: Vec::new(),
+            revision: None,
         };
         let config = cfg();
         // the measurements answer every limit and are inside: pass

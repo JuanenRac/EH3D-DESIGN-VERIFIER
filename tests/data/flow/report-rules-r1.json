@@ -1,0 +1,18 @@
+{
+  "schema": "phoenix-check/1",
+  "passes": false,
+  "confirmed": [
+    {
+      "rank": 5,
+      "rule": "copper_clearance",
+      "code": "PHOENIX-CHECK-005",
+      "severity": "error",
+      "location": "R1.2 and net GND",
+      "at_nm": null,
+      "measured_nm": 100000,
+      "limit_nm": 200000,
+      "detail": ""
+    }
+  ],
+  "inconclusive": []
+}

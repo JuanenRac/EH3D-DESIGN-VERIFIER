@@ -78,6 +78,9 @@ pub struct Results {
     pub design: String,
     /// The version of the set of rules used.
     pub rule_version: String,
+    /// The revision of the design that was checked: the hash of an operation of its history. Not written when unknown.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revision: Option<String>,
     /// The areas that were run (`schematic`, `board`, ...).
     #[serde(default)]
     pub areas_run: Vec<String>,
@@ -99,21 +102,25 @@ pub enum Verdict {
 }
 
 /// A problem the verifier finds in the results themselves.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Problem {
     /// The code.
+    #[serde(serialize_with = "code_text")]
     pub code: Code,
     /// What is wrong.
     pub message: String,
 }
 
 /// The report.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Report {
     /// The design.
     pub design: String,
     /// The version of the rules.
     pub rule_version: String,
+    /// The revision of the design that was checked, when the results name it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub revision: Option<String>,
     /// The verdict.
     pub verdict: Verdict,
     /// The findings in canonical order.
@@ -122,8 +129,12 @@ pub struct Report {
     pub problems: Vec<Problem>,
     /// The areas that were run, in lower case and in order.
     pub areas_run: Vec<String>,
-    /// The SHA-256 of the canonical content (design, rule version, areas and findings).
+    /// The SHA-256 of the canonical content (design, rule version, areas, findings and the revision when there is one).
     pub hash: String,
+}
+
+fn code_text<S: serde::Serializer>(code: &Code, serializer: S) -> Result<S::Ok, S::Error> {
+    serializer.serialize_str(code.as_str())
 }
 
 /// What replaces a code that is not a code when a result is printed: a fixed text, so that nothing the results file wrote there can reach an output.
@@ -170,6 +181,13 @@ impl Results {
             serde_json::from_str(text).map_err(|e| VerifyError::BadJson(e.to_string()))?;
         if results.findings.len() > config.max_findings {
             return Err(VerifyError::TooLarge { what: "findings" });
+        }
+        let is_hash =
+            |r: &String| r.len() == 64 && r.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'));
+        if results.revision.as_ref().is_some_and(|r| !is_hash(r)) {
+            return Err(VerifyError::BadInput(
+                "the revision is not the hash of an operation of a history".into(),
+            ));
         }
         Ok(results)
     }
@@ -244,16 +262,20 @@ impl Report {
         problems.sort_by(|a, b| (a.code, &a.message).cmp(&(b.code, &b.message)));
         let mut areas: Vec<&String> = run.iter().collect();
         areas.sort();
-        let canonical = serde_json::json!({
+        let mut canonical = serde_json::json!({
             "design": results.design,
             "rule_version": results.rule_version,
             "areas_run": areas,
             "findings": findings,
         });
+        if let Some(revision) = &results.revision {
+            canonical["revision"] = serde_json::Value::from(revision.as_str());
+        }
         let digest = Sha256::digest(canonical.to_string().as_bytes());
         Report {
             design: results.design.clone(),
             rule_version: results.rule_version.clone(),
+            revision: results.revision.clone(),
             verdict,
             findings,
             problems,
@@ -296,6 +318,7 @@ mod tests {
             rule_version: "rules-1".into(),
             areas_run: areas.iter().map(|a| a.to_string()).collect(),
             findings,
+            revision: None,
         }
     }
 

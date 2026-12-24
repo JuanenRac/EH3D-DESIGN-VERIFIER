@@ -174,6 +174,7 @@ pub fn gather(
         rule_version: rule_version.to_string(),
         areas_run: areas.into_iter().collect(),
         findings,
+        revision: None,
     })
 }
 

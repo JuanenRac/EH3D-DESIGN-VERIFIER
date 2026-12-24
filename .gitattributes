@@ -8,3 +8,6 @@
 
 # The example settings are compared byte for byte with the defaults of the code.
 *.cfg -text
+
+# The files of the example of the flow between the programs of the suite, compared byte for byte
+tests/data/flow/** -text

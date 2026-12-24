@@ -1,0 +1,18 @@
+{
+  "schema": "phoenix-erc/1",
+  "passes": true,
+  "confirmed": [
+    {
+      "rank": 2,
+      "rule": "single_pin_net",
+      "code": "PHOENIX-ERC-002",
+      "severity": "warning",
+      "location": "net TEST",
+      "at_nm": null,
+      "measured_nm": null,
+      "limit_nm": null,
+      "detail": ""
+    }
+  ],
+  "inconclusive": []
+}

@@ -1,0 +1,328 @@
+{
+  "entries": [
+    {
+      "seq": 1,
+      "parent": "",
+      "kind": "object-created",
+      "object": "branch:cad",
+      "summary": "added branch cad",
+      "before": null,
+      "after": "cad 1.0",
+      "hash": "158cbedd2055bdc3e170225353ad839e5b5ad07a9e37307f7ed69e6e23f731db"
+    },
+    {
+      "seq": 2,
+      "parent": "158cbedd2055bdc3e170225353ad839e5b5ad07a9e37307f7ed69e6e23f731db",
+      "kind": "object-created",
+      "object": "cad/base:edge_margin",
+      "summary": "added base edge_margin",
+      "before": null,
+      "after": "base edge_margin 3000000",
+      "hash": "fc0acbe60ebc4b123aaac8010c567b14a599ed035208e93a169d8e7a3f615515"
+    },
+    {
+      "seq": 3,
+      "parent": "fc0acbe60ebc4b123aaac8010c567b14a599ed035208e93a169d8e7a3f615515",
+      "kind": "object-created",
+      "object": "cad/base:floor",
+      "summary": "added base floor",
+      "before": null,
+      "after": "base floor 2000000",
+      "hash": "1635d5c2738d458d5fa97eae6a373ccba0926e6f3b9d630137493f8f795faac1"
+    },
+    {
+      "seq": 4,
+      "parent": "1635d5c2738d458d5fa97eae6a373ccba0926e6f3b9d630137493f8f795faac1",
+      "kind": "object-created",
+      "object": "cad/base:inner_height",
+      "summary": "added base inner_height",
+      "before": null,
+      "after": "base inner_height 30000000",
+      "hash": "5f0fbb4ce13dd5a60d8f4adf461bdb49a071bf17c0f1670666532910f5b7c6c2"
+    },
+    {
+      "seq": 5,
+      "parent": "5f0fbb4ce13dd5a60d8f4adf461bdb49a071bf17c0f1670666532910f5b7c6c2",
+      "kind": "object-created",
+      "object": "cad/base:inner_length",
+      "summary": "added base inner_length",
+      "before": null,
+      "after": "base inner_length 100000000",
+      "hash": "5efa5bfd99256b7c2af8addd919f7e2681e3739313f48ec8312b101446f86552"
+    },
+    {
+      "seq": 6,
+      "parent": "5efa5bfd99256b7c2af8addd919f7e2681e3739313f48ec8312b101446f86552",
+      "kind": "object-created",
+      "object": "cad/base:inner_width",
+      "summary": "added base inner_width",
+      "before": null,
+      "after": "base inner_width 60000000",
+      "hash": "f64957004105ca221d99189bd60651e54c4cb144efa737135d1617353bf8ea24"
+    },
+    {
+      "seq": 7,
+      "parent": "f64957004105ca221d99189bd60651e54c4cb144efa737135d1617353bf8ea24",
+      "kind": "object-created",
+      "object": "cad/base:lid",
+      "summary": "added base lid",
+      "before": null,
+      "after": "base lid 3000000",
+      "hash": "e43cd199dba7a433e784ffea90cf2473a70ffcb810b57888526533a3c802abea"
+    },
+    {
+      "seq": 8,
+      "parent": "e43cd199dba7a433e784ffea90cf2473a70ffcb810b57888526533a3c802abea",
+      "kind": "object-created",
+      "object": "cad/base:min_web",
+      "summary": "added base min_web",
+      "before": null,
+      "after": "base min_web 2000000",
+      "hash": "91f75c12c0fa1eaf2e11f31d7f84a0cefe67219404e022068ea76c779a23cd1d"
+    },
+    {
+      "seq": 9,
+      "parent": "91f75c12c0fa1eaf2e11f31d7f84a0cefe67219404e022068ea76c779a23cd1d",
+      "kind": "object-created",
+      "object": "cad/base:wall",
+      "summary": "added base wall",
+      "before": null,
+      "after": "base wall 2000000",
+      "hash": "1ac61a18f0c6ecbff9fbb7b82cb96cc44da7748dc8a676d15983a692a70a79dd"
+    },
+    {
+      "seq": 10,
+      "parent": "1ac61a18f0c6ecbff9fbb7b82cb96cc44da7748dc8a676d15983a692a70a79dd",
+      "kind": "object-created",
+      "object": "cad/board",
+      "summary": "added board",
+      "before": null,
+      "after": "thickness 1600000\ntallest 5000000\npoint 0 0\npoint 60000000 0\npoint 60000000 40000000\npoint 0 40000000",
+      "hash": "46159aca8ffd8c566975f3520211aa1588de83d80195dec992c832e0e9cbfa49"
+    },
+    {
+      "seq": 11,
+      "parent": "46159aca8ffd8c566975f3520211aa1588de83d80195dec992c832e0e9cbfa49",
+      "kind": "object-created",
+      "object": "cad/board-hole:018bcfe5-6800-7001-8000-000000000001",
+      "summary": "added board hole H1",
+      "before": null,
+      "after": "hole 018bcfe5-6800-7001-8000-000000000001 H1 5000000 5000000 3200000",
+      "hash": "a4072f9a11fdf04aadae03e8f4cdab1bce809405803ff34f9f7fc3f7b1a985b2"
+    },
+    {
+      "seq": 12,
+      "parent": "a4072f9a11fdf04aadae03e8f4cdab1bce809405803ff34f9f7fc3f7b1a985b2",
+      "kind": "object-created",
+      "object": "cad/board-hole:018bcfe5-6800-7002-8000-000000000002",
+      "summary": "added board hole H2",
+      "before": null,
+      "after": "hole 018bcfe5-6800-7002-8000-000000000002 H2 55000000 5000000 3200000",
+      "hash": "66dbb337aaa53605f282b35c962c605cc3fe8a682cc447d0343395210a8bd8f3"
+    },
+    {
+      "seq": 13,
+      "parent": "66dbb337aaa53605f282b35c962c605cc3fe8a682cc447d0343395210a8bd8f3",
+      "kind": "object-created",
+      "object": "cad/board-hole:018bcfe5-6800-7003-8000-000000000003",
+      "summary": "added board hole H3",
+      "before": null,
+      "after": "hole 018bcfe5-6800-7003-8000-000000000003 H3 5000000 35000000 3200000",
+      "hash": "645b1f0c8bcd82a8dcca3cea8d6b6dbba6bedc7fa92ff30609d98e1ced6f18c5"
+    },
+    {
+      "seq": 14,
+      "parent": "645b1f0c8bcd82a8dcca3cea8d6b6dbba6bedc7fa92ff30609d98e1ced6f18c5",
+      "kind": "object-created",
+      "object": "cad/board-hole:018bcfe5-6800-7004-8000-000000000004",
+      "summary": "added board hole H4",
+      "before": null,
+      "after": "hole 018bcfe5-6800-7004-8000-000000000004 H4 55000000 35000000 3200000",
+      "hash": "14bfa42f3b2c3da2d9e2463fb4c6c194797bef905cb7a16ef31a0e46c632f00d"
+    },
+    {
+      "seq": 15,
+      "parent": "14bfa42f3b2c3da2d9e2463fb4c6c194797bef905cb7a16ef31a0e46c632f00d",
+      "kind": "object-created",
+      "object": "cad/parameter:inner_length",
+      "summary": "added parameter inner_length",
+      "before": null,
+      "after": "param inner_length variable length",
+      "hash": "bbb5d44c3752296c4e42e301a1a46dc9e7b32e9c46d3c4caa53f59e5bbceb738"
+    },
+    {
+      "seq": 16,
+      "parent": "bbb5d44c3752296c4e42e301a1a46dc9e7b32e9c46d3c4caa53f59e5bbceb738",
+      "kind": "object-created",
+      "object": "cad/parameter:inner_width",
+      "summary": "added parameter inner_width",
+      "before": null,
+      "after": "param inner_width variable width",
+      "hash": "42e29ec1580862463decf568d46cedc4ef469be11d4e18e019f82e1b521c58ae"
+    },
+    {
+      "seq": 17,
+      "parent": "42e29ec1580862463decf568d46cedc4ef469be11d4e18e019f82e1b521c58ae",
+      "kind": "object-created",
+      "object": "cad/step:018bcfe5-6800-7001-8000-0000000000a4",
+      "summary": "added step post H1 (add-post)",
+      "before": null,
+      "after": "0 post%20H1 add-post 018bcfe5-6800-7001-8000-0000000000a4 post%20H1 018bcfe5-6800-7001-8000-000000000001 25000000 15000000 8000000 6000000 insert 4200000 5000000 none",
+      "hash": "3649f588f5e3e1f57338d999f2d93429876bdd8025abb5be60fe21e052137903"
+    },
+    {
+      "seq": 18,
+      "parent": "3649f588f5e3e1f57338d999f2d93429876bdd8025abb5be60fe21e052137903",
+      "kind": "object-created",
+      "object": "cad/step:018bcfe5-6800-7002-8000-0000000000a7",
+      "summary": "added step post H2 (add-post)",
+      "before": null,
+      "after": "0 post%20H2 add-post 018bcfe5-6800-7002-8000-0000000000a7 post%20H2 018bcfe5-6800-7002-8000-000000000002 75000000 15000000 8000000 6000000 insert 4200000 5000000 none",
+      "hash": "6291b3eaf2f0ee4ced3d24bfefdef1d85ad6949e16d9ada4f02f3dcf8a431050"
+    },
+    {
+      "seq": 19,
+      "parent": "6291b3eaf2f0ee4ced3d24bfefdef1d85ad6949e16d9ada4f02f3dcf8a431050",
+      "kind": "object-created",
+      "object": "cad/step:018bcfe5-6800-7003-8000-0000000000a6",
+      "summary": "added step post H3 (add-post)",
+      "before": null,
+      "after": "0 post%20H3 add-post 018bcfe5-6800-7003-8000-0000000000a6 post%20H3 018bcfe5-6800-7003-8000-000000000003 25000000 45000000 8000000 6000000 insert 4200000 5000000 none",
+      "hash": "9061875e1bcb122509e56ee1acd87e8f63666f2433ed32290b7e1100b377cdeb"
+    },
+    {
+      "seq": 20,
+      "parent": "9061875e1bcb122509e56ee1acd87e8f63666f2433ed32290b7e1100b377cdeb",
+      "kind": "object-created",
+      "object": "cad/step:018bcfe5-6800-7004-8000-0000000000a1",
+      "summary": "added step post H4 (add-post)",
+      "before": null,
+      "after": "0 post%20H4 add-post 018bcfe5-6800-7004-8000-0000000000a1 post%20H4 018bcfe5-6800-7004-8000-000000000004 75000000 45000000 8000000 6000000 insert 4200000 5000000 none",
+      "hash": "8bd8d0ee6db86d87d421d74520ed249e09aca078938d4e2c97903a1edd2e6ab9"
+    },
+    {
+      "seq": 21,
+      "parent": "8bd8d0ee6db86d87d421d74520ed249e09aca078938d4e2c97903a1edd2e6ab9",
+      "kind": "object-created",
+      "object": "cad/step:018bcfe5-6800-700a-8000-00000000000a",
+      "summary": "added step usb port (add-hole)",
+      "before": null,
+      "after": "0 usb%20port add-hole 018bcfe5-6800-700a-8000-00000000000a usb front 30000000 17000000 6000000 plain",
+      "hash": "3a2763254fac1f679b112d33f39c0ac05b59a40825f7caf872d4e7e501df658e"
+    },
+    {
+      "seq": 22,
+      "parent": "3a2763254fac1f679b112d33f39c0ac05b59a40825f7caf872d4e7e501df658e",
+      "kind": "object-created",
+      "object": "cad/step:018bcfe5-6800-700b-8000-00000000000b",
+      "summary": "added step vent (add-hole)",
+      "before": null,
+      "after": "0 vent add-hole 018bcfe5-6800-700b-8000-00000000000b vent back 52000000 17000000 8000000 plain",
+      "hash": "a1966698b5cd6af55daac6ca010b57c4e3795ba0ee43a160125146e834f624b5"
+    },
+    {
+      "seq": 23,
+      "parent": "a1966698b5cd6af55daac6ca010b57c4e3795ba0ee43a160125146e834f624b5",
+      "kind": "object-created",
+      "object": "cad/step:set-edging:round%20corners",
+      "summary": "added step round corners (set-edging)",
+      "before": null,
+      "after": "0 round%20corners set-edging round:1500000 sharp sharp",
+      "hash": "8bade849afa5260d4bd181778e3f51d634d1a202c324d504f70f3b6872dbbb05"
+    },
+    {
+      "seq": 24,
+      "parent": "8bade849afa5260d4bd181778e3f51d634d1a202c324d504f70f3b6872dbbb05",
+      "kind": "object-created",
+      "object": "cad/step:set-lid:lid",
+      "summary": "added step lid (set-lid)",
+      "before": null,
+      "after": "0 lid set-lid auto:6000000 M3 3400000 countersunk:6300000 200000 lip:1200000:3000000",
+      "hash": "1f140b19c4b2a4ee6c1db7f98c4a63f78d5380904b4bb2fde5d441d9ea4971d4"
+    },
+    {
+      "seq": 25,
+      "parent": "1f140b19c4b2a4ee6c1db7f98c4a63f78d5380904b4bb2fde5d441d9ea4971d4",
+      "kind": "object-created",
+      "object": "cad/tip",
+      "summary": "added active steps",
+      "before": null,
+      "after": "tip 8",
+      "hash": "74020f878a7d67d2017c53f2b690b4d3e721e4b65871976cec23477b9d98bfa6"
+    },
+    {
+      "seq": 26,
+      "parent": "74020f878a7d67d2017c53f2b690b4d3e721e4b65871976cec23477b9d98bfa6",
+      "kind": "object-created",
+      "object": "cad/variable:length",
+      "summary": "added variable length",
+      "before": null,
+      "after": "variable length 100000000",
+      "hash": "3f6047cd5a3fdf116d894768c8e00519e5fcc3bef40c845a2a5fb32e32672fa6"
+    },
+    {
+      "seq": 27,
+      "parent": "3f6047cd5a3fdf116d894768c8e00519e5fcc3bef40c845a2a5fb32e32672fa6",
+      "kind": "object-created",
+      "object": "cad/variable:width",
+      "summary": "added variable width",
+      "before": null,
+      "after": "variable width 60000000",
+      "hash": "0816f4f1b156a1f75ca2b850014a3b19c1f8031a4eacc84250e781f3124a2642"
+    },
+    {
+      "seq": 28,
+      "parent": "0816f4f1b156a1f75ca2b850014a3b19c1f8031a4eacc84250e781f3124a2642",
+      "kind": "program-save",
+      "object": "branch:cad",
+      "summary": "cad 0.2.2 save 2030-01-01T10:00:00Z",
+      "before": null,
+      "after": "{\"action\":\"save\",\"app\":\"cad\",\"app_version\":\"0.2.2\",\"at\":\"2030-01-01T10:00:00Z\",\"branch\":\"cad\"}",
+      "hash": "0df9a8dff3949ef855e2a0a9243efa0fd36299597748f1c376e43faa415433a5"
+    },
+    {
+      "seq": 29,
+      "parent": "0df9a8dff3949ef855e2a0a9243efa0fd36299597748f1c376e43faa415433a5",
+      "kind": "object-created",
+      "object": "cad/domain:units",
+      "summary": "added domain units",
+      "before": null,
+      "after": "PHOENIX-CAD-UNITS 1\nunit mm\ndecimals 2",
+      "hash": "4cc8d414254128ba9bcca798fcf2072d010ef3208a6238eb0dacae1c0d52e4c8"
+    },
+    {
+      "seq": 30,
+      "parent": "4cc8d414254128ba9bcca798fcf2072d010ef3208a6238eb0dacae1c0d52e4c8",
+      "kind": "object-created",
+      "object": "cad/variable:depth",
+      "summary": "added variable depth",
+      "before": null,
+      "after": "variable depth 12000000",
+      "hash": "113d83a07870e780807b92242b92c148d9d6cd1747ef8afcb9bfb523bec2af13"
+    },
+    {
+      "seq": 31,
+      "parent": "113d83a07870e780807b92242b92c148d9d6cd1747ef8afcb9bfb523bec2af13",
+      "kind": "object-changed",
+      "object": "cad/variable:width",
+      "summary": "changed variable width",
+      "before": "variable width 60000000",
+      "after": "variable width 70000000",
+      "hash": "f0bc5ad6b27768f623797d1f48f264a9ac21ab246e6983ecadc3a47a74c45e9f"
+    },
+    {
+      "seq": 32,
+      "parent": "f0bc5ad6b27768f623797d1f48f264a9ac21ab246e6983ecadc3a47a74c45e9f",
+      "kind": "program-save",
+      "object": "branch:cad",
+      "summary": "cad 0.2.2 save 2030-01-02T10:00:00Z",
+      "before": null,
+      "after": "{\"action\":\"save\",\"app\":\"cad\",\"app_version\":\"0.2.2\",\"at\":\"2030-01-02T10:00:00Z\",\"branch\":\"cad\"}",
+      "hash": "55a4b8aba20c037b58bb57f9980d4bf55c2a852f2703b462faad7db446bee854"
+    }
+  ],
+  "states": {
+    "r1": "0df9a8dff3949ef855e2a0a9243efa0fd36299597748f1c376e43faa415433a5",
+    "r2": "55a4b8aba20c037b58bb57f9980d4bf55c2a852f2703b462faad7db446bee854"
+  }
+}

@@ -15,6 +15,7 @@ use crate::error::VerifyError;
 use crate::gather::{self, Source};
 use crate::report::{Report, Results, Verdict};
 use crate::review::{self, one_line};
+use crate::revision;
 use eh3d_cli_kit::out::CheckedOut;
 use eh3d_i18n::Lang;
 use std::io::Write;
@@ -29,9 +30,11 @@ eh3d-design-verifier [--config FILE] <command>
                                            write the review document: the verdict, the rules applied, the data used and the findings
                                            (--redacted leaves out the design, the objects, the messages and the rule names)
                                            (--lang: en, es, de, fr, it, ja, zh or pt; English when it is not given)
-  gather <design> <rule-version> [<area>=]<report.json>...
+  gather [--history FILE [--state NAME]] <design> <rule-version> [<area>=]<report.json>...
                                            gather the JSON reports of the board tool (phoenix-erc/1, phoenix-check/1, phoenix-connectivity/1) into one results file
                                            (the areas are schematic, rules and board; <area>= names another, such as manufacturing=dfm.json)
+                                           (--history names the revision that was checked: the operation of the named state of a history of
+                                           EH3D-DESIGN-HISTORY, or its last operation)
   compare [--redacted] [--lang CODE] <old.json> <new.json>
                                            the findings that are new, gone or changed between two results files, the areas no longer run and the verdict
                                            (exit 1 when the design got worse)
@@ -39,6 +42,7 @@ eh3d-design-verifier [--config FILE] <command>
                                            add to the results the findings of the measurements of the design against a manufacturing profile
                                            (a violation names the limit, its source and the remedy; a limit nobody measured is inconclusive)
                                            and print the report
+  report --json <results.json>             the report as JSON, for another program to read
   hash <results.json>                     print the SHA-256 of the canonical report (the same results give the same hash)
 
 Exit codes: 0 pass, 1 fail, 2 unusable input, 3 inconclusive. `gather` exits 0 when it wrote the results, `compare` 0 when the design did not get worse and 1 when it did.
@@ -156,6 +160,19 @@ fn options<'a>(args: &[&'a str]) -> Result<(bool, Lang, Vec<&'a str>), Option<Ve
     Ok((redacted, lang.unwrap_or(Lang::En), files))
 }
 
+/// The value of an option, taken out of the arguments; the option without a value is a wrong use.
+fn take<'a>(args: &mut Vec<&'a str>, name: &str) -> Result<Option<&'a str>, Option<VerifyError>> {
+    let Some(at) = args.iter().position(|a| *a == name) else {
+        return Ok(None);
+    };
+    if at + 1 >= args.len() {
+        return Err(None);
+    }
+    let value = args.remove(at + 1);
+    args.remove(at);
+    Ok(Some(value))
+}
+
 /// `area=path` chooses the area of a report; a path that only happens to hold `=` keeps it.
 fn area_and_path(argument: &str) -> (Option<&str>, &str) {
     match argument.split_once('=') {
@@ -242,7 +259,23 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Option<VerifyEr
             let _ = write!(out, "{}", compare::render(&comparison, lang, redacted));
             Ok(i32::from(comparison.worse))
         }
-        ["gather", design, version, first, others @ ..] => {
+        ["report", "--json", _] => {
+            let report = load(&args[2])?;
+            let text = serde_json::to_string_pretty(&report)
+                .map_err(|e| Some(VerifyError::BadJson(e.to_string())))?;
+            let _ = writeln!(out, "{text}");
+            Ok(exit_code(report.verdict))
+        }
+        ["gather", tail @ ..] => {
+            let mut tail = tail.to_vec();
+            let history = take(&mut tail, "--history")?;
+            let state = take(&mut tail, "--state")?;
+            if state.is_some() && history.is_none() {
+                return Err(None);
+            }
+            let [design, version, first, others @ ..] = tail.as_slice() else {
+                return Err(None);
+            };
             let mut read = Vec::new();
             for argument in std::iter::once(first).chain(others) {
                 let (area, path) = area_and_path(argument);
@@ -253,7 +286,12 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Option<VerifyEr
                 .iter()
                 .map(|(area, text)| Source { area: *area, text })
                 .collect();
-            let results = gather::gather(design, version, &sources, &config).map_err(Some)?;
+            let mut results = gather::gather(design, version, &sources, &config).map_err(Some)?;
+            if let Some(path) = history {
+                let text = read_text(Path::new(path), config.max_file_bytes).map_err(Some)?;
+                results.revision =
+                    Some(revision::revision_of(&text, state, &config).map_err(Some)?);
+            }
             let text = serde_json::to_string_pretty(&results)
                 .map_err(|e| Some(VerifyError::BadJson(e.to_string())))?;
             let _ = writeln!(out, "{text}");

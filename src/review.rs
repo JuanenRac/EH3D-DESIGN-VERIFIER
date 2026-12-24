@@ -130,6 +130,9 @@ pub fn render_in(report: &Report, config: &Config, redacted: bool, lang: Lang) -
         printable_token(&report.rule_version),
     ));
     out.push(line(&words::HASH, &report.hash));
+    if let Some(revision) = &report.revision {
+        out.push(line(&words::REVISION, printable_token(revision)));
+    }
     let tool = format!("eh3d-design-verifier {}", env!("CARGO_PKG_VERSION"));
     out.push(line(&words::TOOL, &tool));
 
@@ -323,6 +326,7 @@ mod tests {
         Report {
             design: "board-7".to_string(),
             rule_version: "2.1".to_string(),
+            revision: None,
             verdict: Verdict::Fail,
             findings: vec![
                 finding(
