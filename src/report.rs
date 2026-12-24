@@ -78,15 +78,15 @@ pub struct Results {
     pub design: String,
     /// The version of the set of rules used.
     pub rule_version: String,
+    /// The revision of the design that was checked: the hash of an operation of its history. Not written when unknown.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revision: Option<String>,
     /// The areas that were run (`schematic`, `board`, ...).
     #[serde(default)]
     pub areas_run: Vec<String>,
     /// The findings.
     #[serde(default)]
     pub findings: Vec<Finding>,
-    /// The revision of the design that was checked: the hash of an operation of its history. Not written when unknown.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub revision: Option<String>,
 }
 
 /// The verdict.
