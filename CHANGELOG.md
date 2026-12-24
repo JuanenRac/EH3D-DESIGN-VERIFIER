@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **`--help` and `-h` print the usage and end with 0 (fix).** They printed it on the error output as a wrong use (exit code 2), although the convention of the suite says that `--help` ends with 0.
+
 - The documents no longer say that the comparison with a manufacturing profile is not written.
 
 ## [0.0.9] - Shared command kit, one lint block and refreshed documents
