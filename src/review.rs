@@ -131,7 +131,7 @@ pub fn render_in(report: &Report, config: &Config, redacted: bool, lang: Lang) -
     ));
     out.push(line(&words::HASH, &report.hash));
     if let Some(revision) = &report.revision {
-        out.push(line(&words::REVISION, &printable_token(revision)));
+        out.push(line(&words::REVISION, printable_token(revision)));
     }
     let tool = format!("eh3d-design-verifier {}", env!("CARGO_PKG_VERSION"));
     out.push(line(&words::TOOL, &tool));
