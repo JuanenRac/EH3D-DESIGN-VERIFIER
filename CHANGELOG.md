@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.0] - Gather the reports of the board tool, compare two results and read them in eight languages
+
 ### Added
 
 - `gather` puts the JSON reports of the board tool (`phoenix-erc/1`, `phoenix-check/1` and `phoenix-connectivity/1`) into one results file: each report marks its area as run, an area can be chosen for a report, and a report with an unknown format or field, or one that says it passes while it holds a proven error, is refused. The formats are read from the code of the board tool; no report of a real run has been gathered.
