@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Comprobación de honestidad - lo que se ejecuta hoy:** una biblioteca de Rust y una línea de comandos que reúnen de un fichero JSON los resultados de las comprobaciones de un diseño, comprueban que cada hallazgo tiene un código bien formado y nombra su objeto, y dan un veredicto: fallo si un fallo está confirmado, no concluyente si algo no pudo decidirse o no se ejecutó un área requerida, y correcto en otro caso. El informe es canónico (los mismos resultados dan el mismo informe y el mismo hash) y puede imprimirse censurado, solo con recuentos. El documento de revisión (`review`, también `--redacted`) escribe el veredicto, las reglas aplicadas, los datos usados y los hallazgos como texto para archivar y firmar. Todo se ha ejecutado solo con datos hechos por sus propias pruebas. Lo que no existe: las comprobaciones en sí. Un hallazgo con un código mal formado, o sobre un objeto que no nombra, nunca da un aprobado: el veredicto queda entonces inconcluso (`faulty_findings_block_pass`). También reúne los informes JSON de la herramienta de placas en un fichero de resultados (`gather`), dice qué cambió entre dos ficheros de resultados (`compare`: hallazgos nuevos, desaparecidos y modificados, áreas que ya no se ejecutan y el veredicto) y escribe la revisión y la comparación en los ocho idiomas de la suite (`--lang`). Los formatos de informe se leen según el código de la herramienta de placas y solo se han probado con ficheros escritos por las pruebas.
+**Comprobación de honestidad - lo que se ejecuta hoy:** una biblioteca de Rust y una línea de comandos que reúnen de un archivo JSON los resultados de las comprobaciones de un diseño, comprueban que cada hallazgo tiene un código bien formado y nombra su objeto, y dan un veredicto: fallo si un fallo está confirmado, no concluyente si algo no pudo decidirse o no se ejecutó un área requerida, y correcto en otro caso. El informe es canónico (los mismos resultados dan el mismo informe y el mismo hash) y puede imprimirse censurado, solo con recuentos. El documento de revisión (`review`, también `--redacted`) escribe el veredicto, las reglas aplicadas, los datos usados y los hallazgos como texto para archivar y firmar. Todo se ha ejecutado solo con datos hechos por sus propias pruebas. Lo que no existe: las comprobaciones en sí. Un hallazgo con un código mal formado, o sobre un objeto que no nombra, nunca da un aprobado: el veredicto queda entonces inconcluso (`faulty_findings_block_pass`). También reúne los informes JSON de la herramienta de placas en un archivo de resultados (`gather`), dice qué cambió entre dos archivos de resultados (`compare`: hallazgos nuevos, desaparecidos y modificados, áreas que ya no se ejecutan y el veredicto) y escribe la revisión y la comparación en los ocho idiomas de la suite (`--lang`). Los formatos de informe se leen según el código de la herramienta de placas y solo se han probado con archivos escritos por las pruebas.
 
 ---
 
@@ -93,7 +93,7 @@ El código tiene 102 pruebas (`cargo test`) y la base tiene 68 (`python -I -m un
 
 ## 🏗️ Compilación y publicación
 
-La versión vive en el fichero `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). `cargo build --release` compila la biblioteca y el programa `eh3d-design-verifier`; las versiones se publican en GitHub.
+La versión vive en el archivo `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). `cargo build --release` compila la biblioteca y el programa `eh3d-design-verifier`; las versiones se publican en GitHub.
 
 ## 📂 Estructura del repositorio
 
@@ -116,7 +116,7 @@ EH3D-DESIGN-VERIFIER/
 ├── AGENTS.md                                    reglas para quien cambia el repositorio
 ├── src/                                         la biblioteca y la línea de comandos
 ├── tests/                                       la prueba que mantiene verdadero el registro de requisitos
-├── config/                                      el fichero de ajustes de ejemplo, cada clave con su valor por defecto
+├── config/                                      el archivo de ajustes de ejemplo, cada clave con su valor por defecto
 ├── Cargo.toml Cargo.lock deny.toml              paquete de Rust y política de dependencias
 ├── rust-toolchain.toml                          la toolchain de Rust fijada
 ├── tools/                                       la comprobación del repositorio, sus pruebas y las herramientas de las imágenes
