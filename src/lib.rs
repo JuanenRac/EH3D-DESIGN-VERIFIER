@@ -23,6 +23,7 @@ pub mod gather;
 pub mod profile;
 pub mod report;
 pub mod review;
+pub mod revision;
 pub mod simulation;
 mod words;
 

@@ -101,6 +101,7 @@ impl CheckerTwin {
             rule_version: "twin-rules-1".to_string(),
             areas_run: config.required_areas.clone(),
             findings,
+            revision: None,
         }
     }
 }
@@ -298,6 +299,7 @@ mod tests {
             rule_version: "r".into(),
             areas_run: vec![],
             findings: vec![],
+            revision: None,
         };
         for fault in [
             Fault::CrashedArea("board".into()),

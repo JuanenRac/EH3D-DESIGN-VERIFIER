@@ -1,0 +1,25 @@
+{
+  "design": "box",
+  "rule_version": "example-rules-1",
+  "revision": "55a4b8aba20c037b58bb57f9980d4bf55c2a852f2703b462faad7db446bee854",
+  "verdict": "pass",
+  "findings": [
+    {
+      "code": "PHOENIX-ERC-002",
+      "severity": "warning",
+      "state": "confirmed",
+      "object": "net TEST",
+      "scope": "object",
+      "message": "",
+      "rule": "single_pin_net (phoenix-erc/1)"
+    }
+  ],
+  "problems": [],
+  "areas_run": [
+    "board",
+    "manufacturing",
+    "rules",
+    "schematic"
+  ],
+  "hash": "47943575e374055af1c589b433a37e0808e694ebf3d538a8a4ce371719b41f61"
+}

@@ -1,0 +1,31 @@
+{
+  "design": "box",
+  "rule_version": "example-rules-1",
+  "revision": "0df9a8dff3949ef855e2a0a9243efa0fd36299597748f1c376e43faa415433a5",
+  "areas_run": [
+    "board",
+    "manufacturing",
+    "rules",
+    "schematic"
+  ],
+  "findings": [
+    {
+      "code": "PHOENIX-CHECK-005",
+      "severity": "error",
+      "state": "confirmed",
+      "object": "R1.2 and net GND",
+      "scope": "object",
+      "message": "measured 100000 nm, limit 200000 nm",
+      "rule": "copper_clearance (phoenix-check/1)"
+    },
+    {
+      "code": "PHOENIX-ERC-002",
+      "severity": "warning",
+      "state": "confirmed",
+      "object": "net TEST",
+      "scope": "object",
+      "message": "",
+      "rule": "single_pin_net (phoenix-erc/1)"
+    }
+  ]
+}

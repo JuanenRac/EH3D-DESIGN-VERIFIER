@@ -232,6 +232,7 @@ mod tests {
                 rule_version: "r".into(),
                 areas_run: areas.iter().map(|a| a.to_string()).collect(),
                 findings,
+                revision: None,
             },
             &Config::default(),
         )

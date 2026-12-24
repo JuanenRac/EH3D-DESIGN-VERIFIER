@@ -87,6 +87,16 @@ pub(crate) const RULE_VERSION: Text = [
     "规则版本：{0}",
     "Versão das regras: {0}",
 ];
+pub(crate) const REVISION: Text = [
+    "Revision of the design: {0}",
+    "Revisión del diseño evaluada: {0}",
+    "Stand des Entwurfs: {0}",
+    "Version de la conception : {0}",
+    "Versione del progetto: {0}",
+    "設計のリビジョン: {0}",
+    "设计版本：{0}",
+    "Versão do projeto: {0}",
+];
 pub(crate) const HASH: Text = [
     "Report hash (SHA-256): {0}",
     "Huella del informe (SHA-256): {0}",
@@ -478,6 +488,7 @@ mod tests {
             FAIL,
             INCONCLUSIVE,
             RULE_VERSION,
+            REVISION,
             HASH,
             TOOL,
             DATA_USED,
