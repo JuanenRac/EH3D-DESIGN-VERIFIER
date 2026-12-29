@@ -2,7 +2,7 @@
 
 This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because nothing of this program has been run on a real design or with the real checks of the suite.
 
-The register has 31 requirements: 23 implemented, 8 prototype, 0 planned and 0 validated. By progress: 23 done, 8 partial, 0 pending and 0 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
+The register has 34 requirements: 26 implemented, 8 prototype, 0 planned and 0 validated. By progress: 26 done, 8 partial, 0 pending and 0 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
 
 ## How to read the register
 
@@ -70,3 +70,6 @@ The check is `tests/reqs.rs`: it reads this table, finds each test and fails whe
 | DVER-029 | A report of the board tool that cannot be trusted is refused with the reason. | implemented | done | host-test | `src/gather::a_report_that_cannot_be_trusted_is_refused_with_the_reason` | - |
 | DVER-030 | The results and the report name the revision of the design that was checked, taken from a history whose chain holds. | implemented | done | host-test | `flow::a_history_that_was_edited_names_no_revision` | - |
 | DVER-031 | The report is written as JSON, and the example of the flow between the programs gives the same files. | implemented | done | host-test | `flow::the_revisions_of_the_history_are_verified_and_reported` | - |
+| DVER-032 | The measurements of a design are taken from the statistics report of the board tool. | implemented | done | host-test | `src/profile::a_statistics_report_of_the_board_tool_answers_the_limits` | - |
+| DVER-033 | A smallest figure never answers an upper limit, and an empty figure answers nothing. | implemented | done | host-test | `src/profile::a_smallest_figure_never_answers_an_upper_limit_and_an_empty_one_answers_nothing` | - |
+| DVER-034 | A statistics report with an error or without its fields is refused. | implemented | done | host-test | `src/profile::a_statistics_report_with_an_error_or_without_its_fields_is_refused` | - |

@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-172-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-175-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.1.1` |
 | Madurez | Andamiaje |
-| Pruebas | 172 |
+| Pruebas | 175 |
 | Pila tecnológica | Rust, Python 3.10+ |
 | En hardware real | Aún no se ha ejecutado en hardware |
 
@@ -52,14 +52,14 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 68 pruebas de la base se ejecutan en el CI y pasan. |
-| Pruebas | 🟡 | Las 104 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las comprobaciones de la suite, con fallos inyectados y recuperación. |
+| Pruebas | 🟡 | Las 107 pruebas del código Rust y las 68 de la base pasan en un ordenador. Usan solo datos hechos por las propias pruebas. Incluyen una simulación con semilla fija de las comprobaciones de la suite, con fallos inyectados y recuperación. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
 | Función planificada | 🟠 | Escrito: la clasificación de hallazgos con códigos estables, la identidad del objeto, la separación de confirmado y no concluyente, el informe canónico, el modo censurado, el documento de revisión y la comparación de medidas con un perfil de fabricación (`profile`). Sin escribir: las comprobaciones en sí. |
-| Requisitos | 🟠 | De los 31 requisitos, 23 están implementados, 8 en prototipo y 0 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
+| Requisitos | 🟠 | De los 34 requisitos, 26 están implementados, 8 en prototipo y 0 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
 
 ## 🎯 Resumen
 
-* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana, que leen los resultados de las comprobaciones, dan el veredicto (`report`, también `--redacted`), escriben el documento de revisión (`review`, también `--redacted`) y muestran el hash del informe canónico (`hash`). También añade a los resultados los hallazgos de las medidas de un diseño frente a un perfil de fabricación (`profile`): una infracción nombra el límite, su fuente y el remedio, y un límite que nadie midió es no concluyente. `gather --history` nombra la revisión comprobada, tomada de un historial de EH3D-DESIGN-HISTORY tras comprobar su cadena, y `report --json` escribe el informe como JSON para otro programa. **Planificado:** las comprobaciones, leer las medidas desde un diseño y un tipo de tarea del servidor.
+* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana, que leen los resultados de las comprobaciones, dan el veredicto (`report`, también `--redacted`), escriben el documento de revisión (`review`, también `--redacted`) y muestran el hash del informe canónico (`hash`). También añade a los resultados los hallazgos de las medidas de un diseño frente a un perfil de fabricación (`profile`): una infracción nombra el límite, su fuente y el remedio, y un límite que nadie midió es no concluyente. `gather --history` nombra la revisión comprobada, tomada de un historial de EH3D-DESIGN-HISTORY tras comprobar su cadena, y `report --json` escribe el informe como JSON para otro programa. **Planificado:** las comprobaciones, leer las medidas desde un diseño y un tipo de tarea del servidor. `profile` también puede tomar las medidas del informe de estadísticas de EH3D-PHOENIX-PCB (`stats --json`).
 
 ## 🧩 Papel en EH3D
 
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Pruebas
 
-El código tiene 104 pruebas (`cargo test`) y la base tiene 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
+El código tiene 107 pruebas (`cargo test`) y la base tiene 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
 
 ## 🏗️ Compilación y publicación
 

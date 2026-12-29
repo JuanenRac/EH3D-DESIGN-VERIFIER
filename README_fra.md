@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-172-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-175-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.1` |
 | Maturité | Échafaudage |
-| Tests | 172 |
+| Tests | 175 |
 | Pile technique | Rust, Python 3.10+ |
 | Sur du matériel réel | Pas encore exécuté sur du matériel |
 
@@ -52,14 +52,14 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Contrôles du dépôt | 🟡 | Le contrôle du dépôt, celui des images et les 68 tests de la base tournent dans la CI et réussissent. |
-| Tests | 🟡 | Les 104 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les vérifications de la suite, avec pannes injectées et reprise. |
+| Tests | 🟡 | Les 107 tests du code Rust et les 68 de la base réussissent sur un ordinateur. Ils n'utilisent que des données faites par les tests eux-mêmes. Elles incluent une simulation à graine fixe de les vérifications de la suite, avec pannes injectées et reprise. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
 | Fonction prévue | 🟠 | Écrit : la classification des constats avec des codes stables, l'identité de l'objet, la séparation du confirmé et du non concluant, le rapport canonique, le mode caviardé, le document de revue et la comparaison des mesures avec un profil de fabrication (`profile`). Non écrit : les contrôles eux-mêmes. |
-| Exigences | 🟠 | Sur les 31 exigences, 23 sont mises en œuvre, 8 sont au stade de prototype et 0 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
+| Exigences | 🟠 | Sur les 34 exigences, 26 sont mises en œuvre, 8 sont au stade de prototype et 0 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
 
 ## 🎯 Présentation
 
-* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui lisent les résultats des contrôles, rendent le verdict (`report`, aussi `--redacted`), écrivent le document de revue (`review`, aussi `--redacted`) et affichent le hash du rapport canonique (`hash`). Elle ajoute aussi aux résultats les constats des mesures d'une conception face à un profil de fabrication (`profile`) : une violation nomme la limite, sa source et le remède, et une limite que personne n'a mesurée est non concluante. `gather --history` nomme la révision contrôlée, prise d'un historique d'EH3D-DESIGN-HISTORY après vérification de sa chaîne, et `report --json` écrit le rapport en JSON pour un autre programme. **Prévu :** les contrôles, la lecture des mesures depuis une conception et un type de tâche du serveur.
+* **Ce qui existe :** une bibliothèque et une ligne de commande, sans fenêtre, qui lisent les résultats des contrôles, rendent le verdict (`report`, aussi `--redacted`), écrivent le document de revue (`review`, aussi `--redacted`) et affichent le hash du rapport canonique (`hash`). Elle ajoute aussi aux résultats les constats des mesures d'une conception face à un profil de fabrication (`profile`) : une violation nomme la limite, sa source et le remède, et une limite que personne n'a mesurée est non concluante. `gather --history` nomme la révision contrôlée, prise d'un historique d'EH3D-DESIGN-HISTORY après vérification de sa chaîne, et `report --json` écrit le rapport en JSON pour un autre programme. **Prévu :** les contrôles, la lecture des mesures depuis une conception et un type de tâche du serveur. `profile` peut aussi prendre les mesures dans le rapport de statistiques d'EH3D-PHOENIX-PCB (`stats --json`).
 
 ## 🧩 Rôle dans EH3D
 
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Tests
 
-Le code a 104 tests (`cargo test`) et la base en a 68 (`python -I -m unittest discover -s tools -p "test_*.py"`) ; tous réussissent sur un ordinateur. La CI exécute le contrôle du dépôt, celui des images, les tests de la base et, pour le code Rust, la vérification du format, clippy avec les avertissements traités comme des erreurs et les tests sous Linux et Windows.
+Le code a 107 tests (`cargo test`) et la base en a 68 (`python -I -m unittest discover -s tools -p "test_*.py"`) ; tous réussissent sur un ordinateur. La CI exécute le contrôle du dépôt, celui des images, les tests de la base et, pour le code Rust, la vérification du format, clippy avec les avertissements traités comme des erreurs et les tests sous Linux et Windows.
 
 ## 🏗️ Compilation et publication
 
