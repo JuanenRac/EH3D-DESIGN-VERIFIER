@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- A zizmor check of the GitHub workflows runs on every pull request and push that changes them; it is advice, only findings of high severity or above fail the run.
+
 - **`profile` takes the measurements from the statistics report of the board tool:** the file of measurements can be the report of `stats --json` of EH3D-PHOENIX-PCB (`phoenix-stats/1`). The narrowest track, the smallest drill and the smallest pad without a drill (`track_mm`, `drill_mm`, `smd_pad_mm`) answer `min_` limits only, and the width, the height and the number of copper layers (`board_width_mm`, `board_height_mm`, `layers_count`) answer both; an empty figure is no measurement and a report with an error finding is refused.
 
 ## [0.1.1] - The flow between the five traceability programs
