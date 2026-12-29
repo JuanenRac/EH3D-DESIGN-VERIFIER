@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-172-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-175-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.1` |
 | Reifegrad | Gerüst |
-| Tests | 172 |
+| Tests | 175 |
 | Technologie-Stack | Rust, Python 3.10+ |
 | Auf echter Hardware | Noch nicht auf Hardware ausgeführt |
 
@@ -52,14 +52,14 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 68 Tests der Basis laufen in der CI und bestehen. |
-| Tests | 🟡 | Die 104 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen. Dazu gehört eine Simulation mit festem Seed für die Prüfungen der Suite, mit eingespeisten Fehlern und Wiederherstellung. |
+| Tests | 🟡 | Die 107 Tests des Rust-Codes und die 68 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen. Dazu gehört eine Simulation mit festem Seed für die Prüfungen der Suite, mit eingespeisten Fehlern und Wiederherstellung. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
 | Geplante Funktion | 🟠 | Geschrieben: die Einordnung der Befunde mit stabilen Codes, die Identität des Objekts, die Trennung von bestätigt und nicht entscheidbar, der kanonische Bericht, der geschwärzte Modus, das Prüfdokument und der Vergleich von Messwerten mit einem Fertigungsprofil (`profile`). Nicht geschrieben: die Prüfungen selbst. |
-| Anforderungen | 🟠 | Von den 31 Anforderungen sind 23 umgesetzt, 8 im Prototyp und 0 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
+| Anforderungen | 🟠 | Von den 34 Anforderungen sind 26 umgesetzt, 8 im Prototyp und 0 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
 
 ## 🎯 Überblick
 
-* **Was es gibt:** eine Bibliothek und eine Befehlszeile ohne Fenster, die die Ergebnisse der Prüfungen lesen, das Urteil fällen (`report`, auch `--redacted`), das Prüfdokument schreiben (`review`, auch `--redacted`) und den Hash des kanonischen Berichts ausgeben (`hash`). Es fügt den Ergebnissen auch die Befunde der Messwerte eines Entwurfs gegen ein Fertigungsprofil hinzu (`profile`): eine Verletzung nennt die Grenze, ihre Quelle und die Abhilfe, und eine Grenze, die niemand gemessen hat, ist nicht entscheidbar. `gather --history` nennt die geprüfte Revision, entnommen einer Historie von EH3D-DESIGN-HISTORY nach Prüfung ihrer Kette, und `report --json` schreibt den Bericht als JSON für ein anderes Programm. **Geplant:** die Prüfungen, das Lesen der Messwerte aus einem Entwurf und eine Art Serveraufgabe.
+* **Was es gibt:** eine Bibliothek und eine Befehlszeile ohne Fenster, die die Ergebnisse der Prüfungen lesen, das Urteil fällen (`report`, auch `--redacted`), das Prüfdokument schreiben (`review`, auch `--redacted`) und den Hash des kanonischen Berichts ausgeben (`hash`). Es fügt den Ergebnissen auch die Befunde der Messwerte eines Entwurfs gegen ein Fertigungsprofil hinzu (`profile`): eine Verletzung nennt die Grenze, ihre Quelle und die Abhilfe, und eine Grenze, die niemand gemessen hat, ist nicht entscheidbar. `gather --history` nennt die geprüfte Revision, entnommen einer Historie von EH3D-DESIGN-HISTORY nach Prüfung ihrer Kette, und `report --json` schreibt den Bericht als JSON für ein anderes Programm. **Geplant:** die Prüfungen, das Lesen der Messwerte aus einem Entwurf und eine Art Serveraufgabe. `profile` kann die Messwerte auch aus dem Statistikbericht von EH3D-PHOENIX-PCB (`stats --json`) übernehmen.
 
 ## 🧩 Rolle in EH3D
 
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Tests
 
-Der Code hat 104 Tests (`cargo test`), die Basis hat 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
+Der Code hat 107 Tests (`cargo test`), die Basis hat 68 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
 
 ## 🏗️ Build und Veröffentlichung
 

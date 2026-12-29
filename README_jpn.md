@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-172-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-175-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | バージョン | `0.1.1` |
 | 成熟度 | 足場 |
-| テスト | 172 |
+| テスト | 175 |
 | 技術スタック | Rust, Python 3.10+ |
 | 実機での動作 | まだハードウェアでは実行していません |
 
@@ -52,14 +52,14 @@ GPL-3.0-or-later - see LICENSE
 | 領域 | 状態 | ここでの意味 |
 |---|---|---|
 | リポジトリ チェック | 🟡 | リポジトリ チェック、画像のチェック、基盤の 68 件のテストは CI で実行され、通っています。 |
-| テスト | 🟡 | Rust コードの 104 件と基盤の 68 件のテストがコンピューター上で成功します。使うのはテスト自身が作ったデータだけです。固定シードによるスイートのチェックのシミュレーション（障害の注入と復旧を含む）も含まれます。 |
+| テスト | 🟡 | Rust コードの 107 件と基盤の 68 件のテストがコンピューター上で成功します。使うのはテスト自身が作ったデータだけです。固定シードによるスイートのチェックのシミュレーション（障害の注入と復旧を含む）も含まれます。 |
 | 実機 | 🟠 | どの機械やボードでも実行していません。ここにあるものは、ハードウェア上で試していません。 |
 | 計画中の機能 | 🟠 | 作成済み：安定したコードによる所見の分類、対象の識別、確定と判定不能の分離、正規化されたレポート、伏せ字モード、レビュー文書、測定値と製造プロファイルとの比較（`profile`）。未作成：検査そのもの。 |
-| 要件 | 🟠 | 31 件の要件のうち、23 件は実装済み、8 件はプロトタイプ、0 件は計画段階です。検証済みのものはなく、すべてテストが作ったデータでしか動かしていません。 |
+| 要件 | 🟠 | 34 件の要件のうち、26 件は実装済み、8 件はプロトタイプ、0 件は計画段階です。検証済みのものはなく、すべてテストが作ったデータでしか動かしていません。 |
 
 ## 🎯 概要
 
-* **あるもの：** ウィンドウのないライブラリとコマンドラインで、検査結果を読み、判定を出し（`report`、`--redacted` も可）、レビュー文書を書き出し（`review`、`--redacted` も可）、正規化されたレポートのハッシュを表示します（`hash`）。 設計の測定値を製造プロファイルと照らした結果も結果に追加します（`profile`）：違反は制限、その出典、対処を示し、誰も測っていない制限は判定不能になります。 `gather --history` は、EH3D-DESIGN-HISTORY の履歴の連鎖を検査したうえで、検査した版を記録します。`report --json` はレポートを他のプログラム向けの JSON として出力します。 **計画中：** 検査そのもの、設計から測定値を読み取ること、サーバーのタスクの一種。
+* **あるもの：** ウィンドウのないライブラリとコマンドラインで、検査結果を読み、判定を出し（`report`、`--redacted` も可）、レビュー文書を書き出し（`review`、`--redacted` も可）、正規化されたレポートのハッシュを表示します（`hash`）。 設計の測定値を製造プロファイルと照らした結果も結果に追加します（`profile`）：違反は制限、その出典、対処を示し、誰も測っていない制限は判定不能になります。 `gather --history` は、EH3D-DESIGN-HISTORY の履歴の連鎖を検査したうえで、検査した版を記録します。`report --json` はレポートを他のプログラム向けの JSON として出力します。 **計画中：** 検査そのもの、設計から測定値を読み取ること、サーバーのタスクの一種。 `profile` は EH3D-PHOENIX-PCB の統計レポート（`stats --json`）から測定値を取り込むこともできます。
 
 ## 🧩 EH3D での役割
 
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 テスト
 
-コードには 104 件のテスト（`cargo test`）、基盤には 68 件のテスト（`python -I -m unittest discover -s tools -p "test_*.py"`）があり、すべてコンピューター上で通っています。CI は、リポジトリ チェック、画像のチェック、基盤のテストに加え、Rust コードについては書式チェック、警告をエラーとする clippy、そしてテストを Linux と Windows で実行します。
+コードには 107 件のテスト（`cargo test`）、基盤には 68 件のテスト（`python -I -m unittest discover -s tools -p "test_*.py"`）があり、すべてコンピューター上で通っています。CI は、リポジトリ チェック、画像のチェック、基盤のテストに加え、Rust コードについては書式チェック、警告をエラーとする clippy、そしてテストを Linux と Windows で実行します。
 
 ## 🏗️ ビルドとリリース
 

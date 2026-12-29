@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Markdown%20%2B%20Python-blue.svg" alt="Markdown and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-172-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-175-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | 版本 | `0.1.1` |
 | 成熟度 | 脚手架 |
-| 测试 | 172 |
+| 测试 | 175 |
 | 技术栈 | Rust, Python 3.10+ |
 | 真实硬件 | 尚未在硬件上运行 |
 
@@ -52,14 +52,14 @@ GPL-3.0-or-later - see LICENSE
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 仓库检查 | 🟡 | 仓库检查、图片检查以及基础部分的 68 个测试都在 CI 中运行并通过。 |
-| 测试 | 🟡 | Rust 代码的 104 个测试和基础部分的 68 个测试在计算机上通过。它们只使用测试自己生成的数据。其中包括对套件的检查的固定种子模拟，含注入故障与恢复。 |
+| 测试 | 🟡 | Rust 代码的 107 个测试和基础部分的 68 个测试在计算机上通过。它们只使用测试自己生成的数据。其中包括对套件的检查的固定种子模拟，含注入故障与恢复。 |
 | 真实硬件 | 🟠 | 没有在任何机器或电路板上运行过：这里没有任何内容在硬件上试过。 |
 | 计划的功能 | 🟠 | 已编写：用稳定代码对发现分类、对象身份、已确认与无法判定的区分、规范化报告、脱敏模式、评审文档，以及测量值与制造配置文件的比较（`profile`）。未编写：检查本身。 |
-| 需求 | 🟠 | 在 31 项需求中，23 项已实现，8 项处于原型阶段，0 项仅为计划；没有一项已验证，所有内容都只用测试生成的数据运行过。 |
+| 需求 | 🟠 | 在 34 项需求中，26 项已实现，8 项处于原型阶段，0 项仅为计划；没有一项已验证，所有内容都只用测试生成的数据运行过。 |
 
 ## 🎯 概述
 
-* **已有内容：** 一个无窗口的库和命令行，读取检查结果、给出结论（`report`，也可用 `--redacted`），写出评审文档（`review`，也可用 `--redacted`），并输出规范化报告的哈希（`hash`）。 它还会把设计的测量值与制造配置文件对照的结果加入结果中（`profile`）：违规会指出限制、其来源和补救办法，而无人测量的限制则为无结论。 `gather --history` 在校验 EH3D-DESIGN-HISTORY 历史的哈希链之后，从中记录所检查的版本；`report --json` 把报告写成供其他程序读取的 JSON。 **计划中：** 检查本身、从设计中读取测量值，以及一种服务器任务。
+* **已有内容：** 一个无窗口的库和命令行，读取检查结果、给出结论（`report`，也可用 `--redacted`），写出评审文档（`review`，也可用 `--redacted`），并输出规范化报告的哈希（`hash`）。 它还会把设计的测量值与制造配置文件对照的结果加入结果中（`profile`）：违规会指出限制、其来源和补救办法，而无人测量的限制则为无结论。 `gather --history` 在校验 EH3D-DESIGN-HISTORY 历史的哈希链之后，从中记录所检查的版本；`report --json` 把报告写成供其他程序读取的 JSON。 **计划中：** 检查本身、从设计中读取测量值，以及一种服务器任务。 `profile` 也可以从 EH3D-PHOENIX-PCB 的统计报告（`stats --json`）中取得测量值。
 
 ## 🧩 在 EH3D 中的角色
 
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 测试
 
-代码有 104 个测试（`cargo test`），基础部分有 68 个（`python -I -m unittest discover -s tools -p "test_*.py"`）；全部在计算机上通过。CI 运行仓库检查、图片检查、基础部分的测试，并对 Rust 代码在 Linux 和 Windows 上运行格式检查、把警告当作错误的 clippy 以及测试。
+代码有 107 个测试（`cargo test`），基础部分有 68 个（`python -I -m unittest discover -s tools -p "test_*.py"`）；全部在计算机上通过。CI 运行仓库检查、图片检查、基础部分的测试，并对 Rust 代码在 Linux 和 Windows 上运行格式检查、把警告当作错误的 clippy 以及测试。
 
 ## 🏗️ 构建与发布
 
