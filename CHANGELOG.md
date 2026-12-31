@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A check that was not run again is not an improvement (changes what `compare` gives):** going from a failing design to one on which nothing ran said that the design did not get worse, with exit code 0. An area that is no longer run now makes the comparison worse (exit code 1), and a finding that may not have been looked for again is listed apart, not among the ones that are gone.
+
 ### Added
 
 - A zizmor check of the GitHub workflows runs on every pull request and push that changes them; it is advice, only findings of high severity or above fail the run.

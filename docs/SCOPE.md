@@ -14,7 +14,7 @@ The integral engineering verifier of the PHOENIX family: the electrical, geometr
 * Prints the canonical report (the same results give the same findings in the same order and the same hash), also redacted to counts only.
 * Writes the review document: the verdict, the rules applied, the data used, the version of the tool and the findings up to a limit set in the settings, in any of the eight languages of the suite.
 * Gathers the JSON reports of the board tool (schematic check, design rules and connectivity) into one results file.
-* Says what changed between two results files of the same design and whether it got worse.
+* Says what changed between two results files of the same design and whether it got worse; an area that is no longer run counts as worse.
 * Runs a seeded twin of the checks with injectable faults and a recovery that runs an area again and never hides a confirmed error.
 
 ## What it will not do

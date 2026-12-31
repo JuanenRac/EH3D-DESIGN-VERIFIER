@@ -8,9 +8,11 @@
 //! the areas that are no longer run and the verdict.
 //!
 //! A finding is the same one when its code, its object and its scope are the same; its message and rule may change. "Worse" is decided conservatively: the
-//! verdict moved towards a failure, or there is a confirmed failure that was not there before.
+//! verdict moved towards a failure, there is a confirmed failure that was not there before, or an area is no longer run. With an area not run, a finding
+//! that is missing is only said to be gone when the report that its rule names belongs to an area that did run; any other is listed as not looked for.
 
 use crate::config::Config;
+use crate::gather::FORMATS;
 use crate::report::{printable_code, Finding, Report, Scope, Severity, State, Verdict};
 use crate::review::{list, one_line, severity_word, state_word, verdict_word};
 use crate::words::{self, say};
@@ -37,6 +39,8 @@ pub struct Comparison {
     pub new: Vec<Finding>,
     /// Findings that only the first report has.
     pub gone: Vec<Finding>,
+    /// Findings that only the first report has and that may not have been looked for again: an area was not run.
+    pub unchecked: Vec<Finding>,
     /// Findings whose severity or state changed.
     pub changed: Vec<Changed>,
     /// Areas that the first ran and the second did not.
@@ -63,6 +67,16 @@ fn is_failure(f: &Finding, config: &Config) -> bool {
     f.state == State::Confirmed
         && (f.severity == Severity::Error
             || (config.fail_on_warning && f.severity == Severity::Warning))
+}
+
+/// Whether the check that found `f` in `first` is known to have run in `second`: its rule names the format of the report it came from
+/// (`rule (phoenix-erc/1)`), and the area of that format ran both times. An area chosen by hand in `gather` is not written in the finding.
+fn ran_again(f: &Finding, first: &Report, second: &Report) -> bool {
+    FORMATS.iter().any(|(schema, area)| {
+        f.rule.ends_with(&format!("({schema})"))
+            && first.areas_run.iter().any(|a| a == area)
+            && second.areas_run.iter().any(|a| a == area)
+    })
 }
 
 /// Compare two reports, `first` being the older one.
@@ -105,7 +119,12 @@ pub fn compare(first: &Report, second: &Report, config: &Config) -> Comparison {
         .filter(|a| !second.areas_run.contains(a))
         .cloned()
         .collect();
+    // with every area run again, what is missing is gone
+    let (gone, unchecked): (Vec<Finding>, Vec<Finding>) = gone
+        .into_iter()
+        .partition(|f| lost_areas.is_empty() || ran_again(f, first, second));
     let worse = rank(second.verdict) > rank(first.verdict)
+        || !lost_areas.is_empty()
         || new.iter().any(|f| is_failure(f, config))
         || changed
             .iter()
@@ -115,6 +134,7 @@ pub fn compare(first: &Report, second: &Report, config: &Config) -> Comparison {
         after: second.verdict,
         new,
         gone,
+        unchecked,
         changed,
         lost_areas,
         worse,
@@ -169,6 +189,14 @@ pub fn render(comparison: &Comparison, lang: Lang, redacted: bool) -> String {
         &[&comparison.gone.len().to_string()],
     ));
     out.extend(comparison.gone.iter().map(|f| line('-', f)));
+    if !comparison.unchecked.is_empty() {
+        out.push(say(
+            &words::DIFF_UNCHECKED,
+            lang,
+            &[&comparison.unchecked.len().to_string()],
+        ));
+        out.extend(comparison.unchecked.iter().map(|f| line('?', f)));
+    }
     out.push(say(
         &words::DIFF_CHANGED,
         lang,
