@@ -94,3 +94,54 @@ fn a_history_that_was_edited_names_no_revision() {
     assert_eq!(call(&["gather", "--state", "r1", "box", "r", &report]).0, 2);
     assert_eq!(call(&["gather", "box", "r", &report, "--history"]).0, 2);
 }
+
+#[test]
+fn a_comparison_with_an_area_that_was_not_run_again_is_worse_and_resolves_nothing_of_it() {
+    let work = tempfile::tempdir().unwrap();
+    let results = |name: &str, areas: &str, findings: &str| {
+        let path = work.path().join(name);
+        std::fs::write(
+            &path,
+            format!(
+                r#"{{"design":"d","rule_version":"r","areas_run":[{areas}],"findings":[{findings}]}}"#
+            ),
+        )
+        .unwrap();
+        path.to_str().unwrap().to_string()
+    };
+    let short = r#"{"code":"PHOENIX-CHECK-005","severity":"error","state":"confirmed","object":"net-short","rule":"copper_clearance (phoenix-check/1)"}"#;
+    let doubt = r#"{"code":"PHOENIX-CHECK-019","severity":"warning","state":"inconclusive","object":"U3","rule":"not_judged (phoenix-check/1)"}"#;
+    let pin = r#"{"code":"PHOENIX-ERC-002","severity":"warning","state":"confirmed","object":"net-pin","rule":"single_pin_net (phoenix-erc/1)"}"#;
+
+    // from a design with a proven error to one on which nothing ran
+    let old = results("fail.json", r#""rules""#, short);
+    let nothing = results("nothing.json", "", "");
+    let (code, text, _) = call(&["compare", &old, &nothing]);
+    assert_eq!(code, 1, "{text}");
+    assert!(text.contains("Findings no longer present: 0"), "{text}");
+    assert!(
+        text.contains("? PHOENIX-CHECK-005 error confirmed net-short"),
+        "{text}"
+    );
+
+    // inconclusive before and after, with one area less
+    let old = results("before.json", r#""rules","schematic""#, doubt);
+    let new = results("after.json", r#""rules""#, doubt);
+    let (code, text, _) = call(&["compare", &old, &new]);
+    assert_eq!(code, 1, "{text}");
+
+    // what belongs to an area that did run is gone; what belongs to the other one is not known
+    let both = format!("{short},{pin}");
+    let old = results("two.json", r#""rules","schematic""#, &both);
+    let new = results("one.json", r#""rules""#, "");
+    let (code, text, _) = call(&["compare", &old, &new]);
+    assert_eq!(code, 1, "{text}");
+    assert!(
+        text.contains("- PHOENIX-CHECK-005 error confirmed net-short"),
+        "{text}"
+    );
+    assert!(
+        text.contains("? PHOENIX-ERC-002 warning confirmed net-pin"),
+        "{text}"
+    );
+}
