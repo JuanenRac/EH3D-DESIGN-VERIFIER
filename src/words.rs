@@ -433,6 +433,16 @@ pub(crate) const DIFF_GONE: Text = [
     "已消失的发现项：{0}",
     "Constatações que já não existem: {0}",
 ];
+pub(crate) const DIFF_UNCHECKED: Text = [
+    "Findings that may not have been looked for again (an area was not run): {0}",
+    "Hallazgos que quizá no se han vuelto a buscar (un área no se ha ejecutado): {0}",
+    "Befunde, nach denen vielleicht nicht erneut gesucht wurde (ein Bereich wurde nicht ausgeführt): {0}",
+    "Constats qui n'ont peut-être pas été recherchés à nouveau (un domaine n'a pas été exécuté) : {0}",
+    "Rilievi che forse non sono stati cercati di nuovo (un'area non è stata eseguita): {0}",
+    "再確認されていない可能性がある指摘（実行されなかった領域があります）: {0}",
+    "可能没有再次检查的发现项（有领域未运行）：{0}",
+    "Constatações que talvez não tenham sido procuradas de novo (uma área não foi executada): {0}",
+];
 pub(crate) const DIFF_CHANGED: Text = [
     "Findings that changed severity or state: {0}",
     "Hallazgos que cambiaron de gravedad o estado: {0}",
@@ -524,6 +534,7 @@ mod tests {
             DIFF_VERDICT,
             DIFF_NEW,
             DIFF_GONE,
+            DIFF_UNCHECKED,
             DIFF_CHANGED,
             DIFF_LOST,
             DIFF_WORSE,
