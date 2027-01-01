@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The simulation mode: a host twin of the checks of the suite, with the faults a check can have and the recovery from them.
 //!
-//! The checks themselves (schematic, board, rules, manufacturing) do not exist yet. [`CheckerTwin`] stands in for them: given a seed it writes the same
+//! The checks themselves are not part of this program (`gather` reads the reports of the board tool). [`CheckerTwin`] stands in for them: given a seed it writes the same
 //! results every time (it never reads the clock), so the verdict, the canonical hash and the review document can be exercised against every kind of faulty
 //! check ([`Fault`]) and against the recovery ([`recover`]). Nothing here has run against a real check.
 

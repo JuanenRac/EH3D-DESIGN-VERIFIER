@@ -47,6 +47,8 @@ pub enum Code {
 
 impl Code {
     /// The text of the code, such as `PHOENIX-DVER-001`.
+    ///
+    /// The numbers 003, 006 and 007 are reserved and name no finding.
     pub fn as_str(self) -> &'static str {
         match self {
             Code::BadCode => "PHOENIX-DVER-001",

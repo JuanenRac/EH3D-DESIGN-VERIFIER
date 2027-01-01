@@ -145,7 +145,16 @@ pub fn gather(
                 "report {number}: it says that it does not pass and holds no proven error"
             )));
         }
-        areas.insert(source.area.unwrap_or(default_area).to_ascii_lowercase());
+        let area = source.area.unwrap_or(default_area).to_ascii_lowercase();
+        // a report covers what its format checks: it cannot mark another of the areas of the suite as run. A name of the person (manufacturing, ...) is free.
+        let own = report.schema != "phoenix-erc/1" || area != "manufacturing";
+        if !own || (FORMATS.iter().any(|(_, other)| *other == area) && area != default_area) {
+            return Err(bad(format!(
+                "report {number}: the format `{}` does not cover the area `{area}`",
+                report.schema
+            )));
+        }
+        areas.insert(area);
         let total = findings.len() + report.confirmed.len() + report.inconclusive.len();
         if total > config.max_findings {
             return Err(VerifyError::TooLarge { what: "findings" });
@@ -197,6 +206,26 @@ mod tests {
 
     fn of(text: &str) -> Source<'_> {
         Source { area: None, text }
+    }
+
+    #[test]
+    fn a_report_cannot_mark_an_area_that_its_format_does_not_check() {
+        let with = |area: &'static str, text: &'static str| {
+            gather(
+                "d",
+                "r",
+                &[Source {
+                    area: Some(area),
+                    text,
+                }],
+                &Config::default(),
+            )
+        };
+        assert!(with("schematic", CHECK).is_err());
+        assert!(with("board", CHECK).is_err());
+        assert!(with("manufacturing", ERC).is_err());
+        assert!(with("manufacturing", CHECK).is_ok());
+        assert!(with("schematic", ERC).is_ok());
     }
 
     #[test]

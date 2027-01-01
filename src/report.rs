@@ -182,6 +182,11 @@ impl Results {
         if results.findings.len() > config.max_findings {
             return Err(VerifyError::TooLarge { what: "findings" });
         }
+        if results.design.trim().is_empty() || results.rule_version.trim().is_empty() {
+            return Err(VerifyError::BadInput(
+                "the design and the version of the rules must be named".into(),
+            ));
+        }
         let is_hash =
             |r: &String| r.len() == 64 && r.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'));
         if results.revision.as_ref().is_some_and(|r| !is_hash(r)) {

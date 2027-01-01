@@ -343,6 +343,16 @@ pub(crate) const WHOLE_DESIGN: Text = [
     "（整个设计）",
     "(todo o projeto)",
 ];
+pub(crate) const RULES_DIFFER: Text = [
+    "Warning: the two results were made with different versions of the rules; a finding that no longer shows may belong to a rule that is gone.",
+    "Aviso: los dos resultados se hicieron con versiones distintas de las reglas; un hallazgo que ya no aparece puede ser de una regla que ya no existe.",
+    "Warnung: die beiden Ergebnisse entstanden mit verschiedenen Fassungen der Regeln; ein Befund, der nicht mehr erscheint, kann zu einer entfallenen Regel gehören.",
+    "Avertissement : les deux résultats ont été produits avec des versions différentes des règles ; un constat disparu peut venir d'une règle supprimée.",
+    "Avviso: i due risultati sono stati prodotti con versioni diverse delle regole; un rilievo che non compare più può essere di una regola eliminata.",
+    "警告: 2 つの結果は異なるバージョンのルールで作られています。表示されなくなった指摘は、廃止されたルールのものである可能性があります。",
+    "警告：两个结果使用了不同版本的规则；不再出现的发现可能属于已被删除的规则。",
+    "Aviso: os dois resultados foram feitos com versões diferentes das regras; uma constatação que já não aparece pode ser de uma regra que deixou de existir.",
+];
 pub(crate) const NO_OBJECT: Text = [
     "(no object)",
     "(sin objeto)",
@@ -526,6 +536,7 @@ mod tests {
             CONFIRMED,
             WHOLE_DESIGN,
             NO_OBJECT,
+            RULES_DIFFER,
             MORE_ONE,
             MORE_MANY,
             PROBLEMS,
