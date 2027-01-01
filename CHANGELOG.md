@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.2] - Checks that were not run are not an improvement
+
+**Comparison:** an area that is no longer checked is not presented as a better design, and results of other rule versions are warned about.
+
+**New:** `profile` reads the measurements from the statistics report of the board tool.
+
 ### Fixed
 
 - A history with a state name written twice is refused instead of taking the last one.
