@@ -13,9 +13,10 @@ use crate::compare;
 use crate::config::Config;
 use crate::error::VerifyError;
 use crate::gather::{self, Source};
-use crate::report::{Report, Results, Verdict};
+use crate::report::{Report, Results, Scope, Verdict};
 use crate::review::{self, one_line};
 use crate::revision;
+use crate::words;
 use eh3d_cli_kit::out::CheckedOut;
 use eh3d_i18n::Lang;
 use std::io::Write;
@@ -127,7 +128,10 @@ fn print_report(out: &mut dyn Write, report: &Report) {
             one_line(&f.code),
             f.severity,
             f.state,
-            one_line(f.object.as_deref().unwrap_or("(design)")),
+            one_line(f.object.as_deref().unwrap_or(match f.scope {
+                Scope::Design => "(design)",
+                Scope::Object => "(no object)",
+            })),
             one_line(&f.message)
         );
     }
@@ -165,7 +169,8 @@ fn take<'a>(args: &mut Vec<&'a str>, name: &str) -> Result<Option<&'a str>, Opti
     let Some(at) = args.iter().position(|a| *a == name) else {
         return Ok(None);
     };
-    if at + 1 >= args.len() {
+    // an option that follows is not the value: `--state --config` lacks it
+    if at + 1 >= args.len() || args[at + 1].starts_with("--") {
         return Err(None);
     }
     let value = args.remove(at + 1);
@@ -257,6 +262,9 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Option<VerifyEr
             }
             let comparison = compare::compare(&old, &new, &config);
             let _ = write!(out, "{}", compare::render(&comparison, lang, redacted));
+            if old.rule_version != new.rule_version {
+                let _ = writeln!(out, "{}", words::say(&words::RULES_DIFFER, lang, &[]));
+            }
             Ok(i32::from(comparison.worse))
         }
         ["report", "--json", _] => {
@@ -365,6 +373,33 @@ mod tests {
         );
         let (code, hash, _) = call(&["hash", &pass]);
         assert_eq!((code, hash.trim().len()), (0, 64));
+    }
+
+    #[test]
+    fn a_comparison_of_two_versions_of_the_rules_says_so_and_an_option_is_no_value() {
+        let work = tempfile::tempdir().unwrap();
+        let of = |name: &str, rules: &str| {
+            file(
+                work.path(),
+                name,
+                format!(r#"{{"design":"d","rule_version":"{rules}",{ALL}}}"#),
+            )
+        };
+        let (old, new) = (of("a.json", "r1"), of("b.json", "r2"));
+        let (_, text, _) = call(&["compare", &old, &new]);
+        assert!(text.contains("different versions of the rules"), "{text}");
+        let (_, text, _) = call(&["compare", "--lang", "es", &old, &new]);
+        assert!(text.contains("versiones distintas de las reglas"), "{text}");
+        let (_, text, _) = call(&["compare", &old, &old]);
+        assert!(!text.contains("versions of the rules"), "{text}");
+        assert_eq!(
+            call(&["gather", "--history", "--state", "r1", "d", "r", &old]).0,
+            2
+        );
+        let empty = of("c.json", "");
+        let (code, _, err) = call(&["report", &empty]);
+        assert_eq!(code, 2, "{err}");
+        assert!(err.contains("must be named"), "{err}");
     }
 
     #[test]

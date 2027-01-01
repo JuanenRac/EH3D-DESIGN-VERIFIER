@@ -6,6 +6,11 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- A history with a state name written twice is refused instead of taking the last one.
+- A report can no longer be gathered under an area of the suite that its format does not check.
+- `compare` warns when the two results were made with different versions of the rules.
+- A finding without an object prints as `(no object)`, an option is not taken as the value of another, and a results file without a design or a rule version is refused.
+- The documents no longer say that there is no code, name the dependency on EH3D-COMMON and read correctly in three languages.
 - A change of documents only runs the tests, because they read those documents.
 
 ### Fixed

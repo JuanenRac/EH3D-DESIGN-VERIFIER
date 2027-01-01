@@ -37,8 +37,38 @@ struct Entry {
 struct History {
     #[serde(default)]
     entries: Vec<Entry>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "unique_states")]
     states: BTreeMap<String, String>,
+}
+
+/// The states of a history, refusing a name written twice: without this the last one would silently choose the revision.
+fn unique_states<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> Result<BTreeMap<String, String>, D::Error> {
+    struct Unique;
+    impl<'de> serde::de::Visitor<'de> for Unique {
+        type Value = BTreeMap<String, String>;
+
+        fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.write_str("an object")
+        }
+
+        fn visit_map<A: serde::de::MapAccess<'de>>(
+            self,
+            mut map: A,
+        ) -> Result<Self::Value, A::Error> {
+            let mut out = BTreeMap::new();
+            while let Some((name, hash)) = map.next_entry::<String, String>()? {
+                if out.insert(name.clone(), hash).is_some() {
+                    return Err(serde::de::Error::custom(format!(
+                        "the state `{name}` is written twice"
+                    )));
+                }
+            }
+            Ok(out)
+        }
+    }
+    deserializer.deserialize_map(Unique)
 }
 
 fn bad(message: impl Into<String>) -> VerifyError {
@@ -92,4 +122,19 @@ pub fn revision_of(
         .filter(|hash| history.entries.iter().any(|e| &e.hash == *hash))
         .cloned()
         .ok_or_else(|| bad("the history has no operation for the state that was named"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_state_written_twice_is_refused() {
+        let hash = "0".repeat(64);
+        let text = format!(r#"{{"entries":[],"states":{{"r1":"{hash}","r1":"{hash}"}}}}"#);
+        let error = revision_of(&text, Some("r1"), &Config::default())
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains("written twice"), "{error}");
+    }
 }
